@@ -258,15 +258,15 @@ export const projects: Project[] = [
     title: '반도체 공정 지연 위험 재조정 시스템',
     subtitle: 'SKALA · SK AX 기업 연계 프로젝트',
     badge: '기업 연계',
-    role: 'Backend · AI 연동',
+    role: 'Backend · AI 연동 · AI 서버 배포',
     summary:
-      '외부 AI가 공정 지연 위험을 주기적으로 재예측하고 재조정 에이전트가 대안을 생성하는 환경에서, 변하는 위험 데이터와 외부 AI 호출 사이의 정합성을 구조적으로 보장하는 백엔드.',
-    highlights: ['502 남발 → 장애/데이터 상태 구분', '입구·출구 동일 불변 조건 적용', '재조정안 생성 전 흐름 검증'],
+      '외부 AI가 공정 지연 위험을 주기적으로 재예측하고 재조정 에이전트가 대안을 생성하는 환경에서, 변하는 위험 데이터와 외부 AI 호출 사이의 정합성을 구조적으로 보장하는 백엔드. AI 쪽은 팀이 만든 LangGraph supervisor 구조(위험 분석 → 재조정 → 결정 요약)이고, 이 에이전트 서버를 EKS에 올리는 배포 파이프라인도 맡았습니다.',
+    highlights: ['502 남발 → 장애/데이터 상태 구분', '입구·출구 동일 불변 조건 적용', '재조정안 생성 전 흐름 검증', 'AI 서버 GitHub Actions → EKS 배포'],
     ai: '지연 위험 예측 모델(/predict) + 재조정 AI 에이전트(/run) 외부 연동 · risk_id 정합성 동기화',
     period: '2026.04 – 2026.06',
     contribution: '80',
-    contributionRole: '외부 AI 연동 · 데이터 정합성 설계 · 위험 그룹핑',
-    stack: ['Spring Boot', 'PostgreSQL', 'External AI API', 'Data Integrity'],
+    contributionRole: '외부 AI 연동 · 데이터 정합성 설계 · 위험 그룹핑 · AI 서버 배포',
+    stack: ['Spring Boot', 'PostgreSQL', 'External AI API', 'FastAPI', 'Docker', 'GitHub Actions', 'Kubernetes (EKS)'],
     image: skaxDashboard,
     imageCaption: 'chipScheduler — 스케줄 재조정 후보안 대시보드',
     troubles: [
@@ -297,6 +297,17 @@ representatives = live.stream()
   .filter(r -> queued.contains(r.getUnit().getUnitId()))
   .toList();`,
         result: '409가 날 데이터가 파이프라인에 진입 불가 → success 재조정안 생성까지 전 흐름 검증',
+      },
+      {
+        title: 'AI 에이전트 서버 배포 파이프라인 — GitHub Actions → EKS',
+        problem: '팀의 AI 에이전트(LangGraph)는 로컬에서 스크립트로만 돌아, 백엔드가 호출할 서버도 배포 경로도 없었음.',
+        actions: [
+          '그래프를 FastAPI 서버로 감싸고 /health 엔드포인트 추가',
+          'Dockerfile: requirements 를 먼저 복사해 의존성 레이어를 캐싱 — 코드만 바뀌면 pip install 을 다시 하지 않음, 실행에 필요한 app/ 만 이미지에 포함',
+          'GitHub Actions: develop 푸시 → 이미지 빌드 · 레지스트리(Harbor) 푸시 → EKS rollout restart → rollout status 로 배포 완료까지 대기해 실패하면 워크플로도 실패',
+          'k8s Deployment: /health 로 liveness · readiness 프로브, CPU · 메모리 requests/limits, 키는 Secret 으로 주입',
+        ],
+        result: 'develop 머지만으로 AI 서버가 EKS에 배포되고, 백엔드는 클러스터 안 Service 주소로 에이전트를 호출',
       },
     ],
   },

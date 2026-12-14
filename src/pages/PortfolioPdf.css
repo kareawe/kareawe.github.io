@@ -79,8 +79,10 @@
   color: #dbeafe;
 }
 
-.section {
+.portfolio-page .section {
   margin-top: 34px;
+  /* 사이트 전역 .section 의 위아래 5.5rem 패딩이 PDF 페이지까지 밀어내지 않게 */
+  padding: 0;
 }
 
 .section-title {
@@ -162,7 +164,7 @@
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 
 .project-card {
@@ -174,14 +176,14 @@
 }
 
 .project-card.large {
-  padding: 28px;
+  padding: 22px;
 }
 
 .project-head {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .project-index {
@@ -225,9 +227,9 @@
   margin: 0;
   border-radius: 16px;
   background: #f8fafc;
-  padding: 15px;
+  padding: 13px;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.6;
   color: #475569;
 }
 
@@ -242,7 +244,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .stack-list span {
