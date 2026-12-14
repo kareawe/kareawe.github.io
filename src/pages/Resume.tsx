@@ -1,5 +1,4 @@
 import { useReveal } from '../hooks/useReveal'
-import photo from './증명사진.jpg'
 
 /* ──────────────────────────────────────────────
  *  이력서 데이터 — 실제 값으로 교체하세요.
@@ -12,8 +11,6 @@ const profile = {
   nameHanja: '金玟載',
   nameEn: 'Kim Minjae',
   position: 'AI Platform Engineer (Agent)',
-  birth: '2001.10.30',
-  address: '경기도 성남시 수정구 위례엘포트',
   phone: '010-2710-1829',
   email: 'kimminjae1573@naver.com',
   github: 'github.com/kareawe',
@@ -31,40 +28,14 @@ const skills = [
 ]
 
 /* 지원 직무에 맞춘 핵심 요약 — 목적 · 방법 · 결과 순서 */
-const summary = [
-  {
-    title: 'Agent 하네스와 격리 샌드박스를 직접 설계 · 배포',
-    body: '채팅 요청으로 LLM이 코드를 짜서 엑셀을 만드는 Agent의 하네스(루프 · 가드 · 결과 점검 · 세션)를 직접 만들고, 프로토타입부터 사내 챗봇 · 일본 고객사 PoC 배포까지 담당, 사내 약 30명이 500여 건 처리. 코드는 internal 망 · 비루트 · cap_drop · 실행별 메모리/OOM/proc 격리 샌드박스에서만 실행.',
-  },
-  {
-    title: '정책은 프롬프트가 아니라 코드로',
-    body: '지시문이 무시되는 규칙을 일본어 출력 검증 · 결과 점검(최대 2회 수정) · 어드민 런타임 한도 · 기본 꺼짐 기능 스위치로 옮김. 샌드박스에는 모델 · DB 키를 두지 않음.',
-  },
-  {
-    title: '비용과 실패를 보이게',
-    body: '대화 하나 770만 토큰 사례를 찾아 기록 줄이기로 입력 -52%(A/B 실측), 답변별 토큰 합계 표시. 9분 헛돌던 재시도를 원인별 재시도 · 부분 결과 전달로 바꿈.',
-  },
-  {
-    title: '망분리 온프레미스 운영',
-    body: 'KISA 점검 108개 중 96개 개선 후 전사 배포, 운영 장애(샌드박스 권한 3중 원인, 로그인 시계 차이, 3주간 멈춘 백업) 원인 규명과 수정.',
-  },
-]
+const summary =
+  'LLM이 코드를 짜서 엑셀을 만드는 Agent의 하네스와 격리 샌드박스를 처음부터 직접 만들어 사내 챗봇과 일본 고객사 PoC에 배포 · 운영하고 있습니다. 지시문으로는 지켜지지 않는 규칙을 출력 검증 · 런타임 한도 · 기능 스위치 같은 코드로 옮겼고, 비용과 실패 지점은 trace와 토큰 합계로 보이게 만들었습니다. 망분리 온프레미스 환경의 보안 점검 · 배포 · 장애 대응도 맡고 있습니다.'
 
 const education = [
   {
     period: '2020.03 – 2026.08',
     school: '가천대학교',
     detail: '금융수학과 | 졸업',
-  },
-  {
-    period: '2025.03 – 2025.08',
-    school: '가천 카카오엔터프라이즈 SW아카데미',
-    detail: '풀스택 과정 수료',
-  },
-  {
-    period: '2026.01 – 2026.06',
-    school: 'SKALA 3기',
-    detail: 'AI 과정 수료',
   },
 ]
 
@@ -73,29 +44,25 @@ const career = [
     period: '2026.07.15 – 재직 중',
     org: '애커튼테크놀로지서비스',
     role: 'AI 혁신 TF팀',
+    note: 'SK AX AI 사업 수행 — 제안서 AI 플랫폼 · 사내 AI 플랫폼(엑셀 Agent) 개발 및 운영',
     tasks: [
       '엑셀 Agent 하네스(MCP) 직접 설계 · 구현 · 배포 — LLM 코드 실행용 격리 샌드박스, 실행 간 /proc · 메모리 격리, 악성 코드 공격 시험(인터넷 · DB 접속, root 권한, fork 폭탄 등 18종 차단 확인), 부하 측정(동시 30명 성공률 71% → 93%) 후 동시 실행 2→8 확대',
       'Agent 정책 강제 — 결과 점검 · 다국어 출력 검증 · 어드민 런타임 한도(도구 호출 · 토큰 · 시간 · 수정 횟수) · 기본 꺼짐 기능 스위치',
-      'Agent 비용 · 안정성 — 기록 줄이기로 입력 토큰 -52%, 원인별 재시도와 부분 결과 전달로 장시간 작업 실패 대응',
+      'Agent 비용 · 안정성 — 기록 줄이기로 입력 토큰 -52%(같은 요청 1건 A/B), trace 분석으로 반복 호출 원인 분류, 원인별 재시도와 부분 결과 전달로 장시간 작업 실패 대응',
       '실제 LLM 다중 턴 시나리오 평가 하네스 작성 — 결과 파일로 채점하고, 도구 호출 경로는 JSONL trace로 따로 추적',
       '실사용 약 30명 · 500여 건 — 한 요청에 문서 10개, 긴 프롬프트로 제한 우회 시도 등 예상 밖 사용을 확인, 한도와 격리를 프롬프트가 아닌 코드에 둔 근거가 됨',
       'KISA 기준 보안 점검(108개 중 96개 개선) · 전사 배포 · 백업/복구 체계(rsnapshot · ReaR) 구축',
       '운영 장애 대응 — 샌드박스 권한(경로 · NFS 그룹 · umask), OIDC 시계 차이 로그인 장애, 알림 없이 멈춘 백업',
     ],
   },
-  {
-    period: '2026.04 – 2026.06',
-    org: 'SK AX 기업 연계 프로젝트',
-    role: 'Backend · AI 연동',
-    tasks: [
-      '외부 AI 재조정 서비스 연동 및 데이터 정합성 설계',
-      'risk_id 시점 동기화 · actionable 위험 필터링 파이프라인 구축',
-      '에러 의미 분리(NotActionableException / AiAgentException)로 운영 안정성 확보',
-    ],
-  },
 ]
 
 const activities = [
+  {
+    period: '2026.04 – 2026.06',
+    place: '반도체 공정 지연 위험 재조정 시스템 (SKALA 3기 · SK AX 기업 연계)',
+    content: 'Backend · AI 연동 · AI 서버 배포 — 외부 AI 재조정 서비스 연동과 데이터 정합성 설계, 에러 의미 분리로 장애와 데이터 상태 구분, AI 에이전트 서버 배포 파이프라인(GitHub Actions → EKS) 구성.',
+  },
   {
     period: '2025.03 – 2025.06',
     place: 'HomeProtector (전세사기)',
@@ -153,9 +120,6 @@ export default function Resume() {
         {/* Left column — 인적사항 · SKILLS */}
         <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
           <div className="card reveal" style={{ padding: '1.6rem' }}>
-            <img className="photo-slot" src={photo} alt={`${profile.nameKo} 증명사진`} />
-            <InfoRow k="생년월일" v={profile.birth} />
-            <InfoRow k="주소" v={profile.address} />
             <InfoRow k="연락처" v={profile.phone} />
             <InfoRow k="이메일" v={profile.email} />
             <InfoRow k="GitHub" v={profile.github} href={`https://${profile.github}`} />
@@ -175,12 +139,7 @@ export default function Resume() {
         {/* Right column — 학력 · 경력 · 활동 · 어학 · 연수 · 병역 */}
         <main style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
           <Section title="핵심 요약" en="Summary" className="reveal">
-            {summary.map((m, i) => (
-              <div key={i}>
-                <strong style={{ fontSize: '0.92rem' }}>{m.title}</strong>
-                <p className="muted" style={{ fontSize: '0.85rem', marginTop: '0.25rem', lineHeight: 1.6 }}>{m.body}</p>
-              </div>
-            ))}
+            <p className="muted" style={{ fontSize: '0.88rem', lineHeight: 1.75 }}>{summary}</p>
           </Section>
 
           <Section title="경력사항" en="Career" className="reveal">
@@ -196,7 +155,7 @@ export default function Resume() {
           </Section>
 
 
-          <Section title="주요활동" en="Activities" className="reveal">
+          <Section title="프로젝트" en="Projects" className="reveal">
             {activities.map((a, i) => (
               <Entry key={i} period={a.period} title={a.place} sub={a.content} />
             ))}
@@ -363,6 +322,7 @@ function CareerEntry({ c }: { c: (typeof career)[number] }) {
           <strong style={{ fontSize: '0.95rem' }}>{c.org}</strong>
           <span className="tag tag-accent">{c.role}</span>
         </div>
+        <p className="muted" style={{ fontSize: '0.82rem', marginTop: '0.3rem' }}>{c.note}</p>
         <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
           {c.tasks.map((t, j) => (
             <li key={j} className="muted" style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{t}</li>

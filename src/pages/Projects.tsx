@@ -172,7 +172,7 @@ function ProposalDiagram() {
 
         {/* 바깥: 사용자 · 외부 서비스 · 빌드 — 각 선이 수평으로 들어가게 높이를 맞춤 */}
         {box(20, 56, 160, 50, '사내 사용자', '웹 · 관리자 · PPT 애드인')}
-        {box(20, 114, 160, 36, 'Okta (외부)', undefined, 'tp-ext')}
+        {box(20, 114, 160, 36, 'IdP (외부)', undefined, 'tp-ext')}
         {box(20, 154, 160, 36, 'Azure OpenAI (외부)', undefined, 'tp-ext')}
         {box(20, 222, 160, 62, '빌드 서버', 'CI 빌드 → 사내 레지스트리', 'tp-ops')}
 
@@ -185,7 +185,7 @@ function ProposalDiagram() {
         <text x={240} y={68} className="tp-h">App 서버 · 운영</text>
         {box(240, 78, 270, 30, 'nginx · iptables 허용 IP만', undefined, 'tp-sec')}
         {box(240, 116, 270, 30, 'web · admin · backend')}
-        {box(240, 154, 270, 30, 'MCP 게이트웨이 4종 · 서버 20여 개')}
+        {box(240, 154, 270, 30, 'MCP 게이트웨이 4종')}
         {box(240, 192, 130, 42, 'excel-sandbox', 'internal 망', 'tp-sec')}
         {box(380, 192, 130, 42, 'Filebeat', '로그 수집')}
         <text x={375} y={262} className="tp-s">Docker Compose · 레지스트리 이미지로 배포</text>
@@ -454,6 +454,12 @@ function TroubleItem({ num, trouble, defaultOpen }: { num: number; trouble: Trou
                     <li key={a}>{a}</li>
                   ))}
                 </ul>
+              </div>
+            )}
+            {trouble.lesson && (
+              <div style={{ display: 'grid', gridTemplateColumns: '46px 1fr', gap: '0.7rem' }}>
+                <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--accent)', paddingTop: '0.05rem' }}>배운 점</span>
+                <span style={{ fontSize: '0.85rem', lineHeight: 1.65, fontWeight: 600 }}>{trouble.lesson}</span>
               </div>
             )}
           </div>
