@@ -456,6 +456,12 @@ function TroubleItem({ num, trouble, defaultOpen }: { num: number; trouble: Trou
                 </ul>
               </div>
             )}
+            {trouble.lesson && (
+              <div style={{ display: 'grid', gridTemplateColumns: '46px 1fr', gap: '0.7rem' }}>
+                <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--accent)', paddingTop: '0.05rem' }}>배운 점</span>
+                <span style={{ fontSize: '0.85rem', lineHeight: 1.65, fontWeight: 600 }}>{trouble.lesson}</span>
+              </div>
+            )}
           </div>
 
           {trouble.code && <pre className="code-block">{trouble.code}</pre>}
