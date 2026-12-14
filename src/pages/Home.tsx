@@ -4,6 +4,10 @@ import { projects } from '../data/projects'
 
 const skillGroups = [
   {
+    label: 'Agent Platform',
+    tags: ['LLM Agent · Tool Calling', 'MCP 서버', 'Code Sandbox (Docker 격리)', 'Agent 시나리오 평가', 'Claude Code', 'Azure OpenAI'],
+  },
+  {
     label: 'AI · ML',
     tags: ['LLM / RAG', 'Gemini API', 'XGBoost · SHAP', 'OCR', 'TensorFlow · PyTorch', 'Scikit-learn'],
   },
@@ -17,13 +21,13 @@ const skillGroups = [
   },
   {
     label: 'Backend · Infra',
-    tags: ['Spring Boot', 'Java', 'REST API', 'Redis', 'PostgreSQL', 'Docker · K8s'],
+    tags: ['Python · FastAPI', 'Spring Boot', 'Redis', 'PostgreSQL', 'Docker', 'Linux · iptables'],
   },
 ]
 
 const timeline = [
   {
-    period: '2020.03 — 2026.02',
+    period: '2020.03 — 2026.08',
     title: '가천대학교',
     sub: '금융수학과 / AI·소프트웨어학부 (소프트웨어전공)',
     active: false,
@@ -98,16 +102,16 @@ export default function Home() {
               marginBottom: '1.4rem',
             }}
           >
-            <span className="shine">AI</span>와 데이터를
+            <span className="shine">Agent</span>가 안심하고
             <br />
-            제품으로 연결합니다
+            일할 환경을 만듭니다
           </h1>
 
           <p className="muted rise" style={{ fontSize: '1.05rem', maxWidth: 580, marginBottom: '2.2rem', ['--d' as string]: '180ms' }}>
-            금융수학 기반의 데이터 이해를 바탕으로,{' '}
-            <strong style={{ color: '#fff', fontWeight: 600 }}>AI/ML 모델과 LLM을 실제
-            서비스로 구현</strong>하는 풀스택 엔지니어입니다. 예측·검색·문서 분석 같은 AI
-            기능을 안정적인 백엔드와 예측 가능한 UI로 연결합니다.
+            사내 AI 플랫폼에서{' '}
+            <strong style={{ color: '#fff', fontWeight: 600 }}>LLM이 짠 코드를 실행하는 Agent와
+            격리 샌드박스</strong>를 만들고 운영합니다. Agent가 지켜야 할 한도와 규칙을 프롬프트가
+            아니라 코드로 강제하고, 비용과 실패 지점을 보이게 만드는 일을 합니다.
           </p>
 
           <div className="rise" style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap', ['--d' as string]: '270ms' }}>
@@ -130,7 +134,7 @@ export default function Home() {
           <div className="stats rise" style={{ ['--d' as string]: '380ms' }}>
             <div>
               <b>현직</b>
-              <span>사내 AI 전사 운영</span>
+              <span>사내 Agent 운영 배포</span>
             </div>
             <div>
               <b>{projects.length}개</b>
@@ -196,15 +200,15 @@ export default function Home() {
         >
           <div className="card reveal">
             <p className="muted" style={{ lineHeight: 1.9 }}>
-              <strong style={{ color: 'var(--text)' }}>빠른 기능 구현보다 안정적으로
-              동작하는 구조</strong>를 더 중요하게 생각합니다. 단순히 만드는 것을 넘어
-              데이터 정합성, 응답 안정성, 운영 환경에서의 병목까지 함께 고려해 왔습니다.
+              <strong style={{ color: 'var(--text)' }}>"지시했다"와 "지켜진다"는 다릅니다.</strong>{' '}
+              Agent에 지시문으로 적은 규칙이 무시되는 것을 여러 번 보고, 꼭 지켜야 하는 것은 샌드박스·출력 검증·한도 같은
+              시스템으로 옮겼습니다. 망분리된 온프레미스 환경에서 보안 점검과 장애 대응을 하며 이 기준을 굳혔습니다.
             </p>
             <div style={{ height: 1, background: 'var(--border)', margin: '1.4rem 0' }} />
             <p className="muted" style={{ lineHeight: 1.9 }}>
-              실시간 데이터, 다수의 상태 변화, 빈번한 사용자 인터랙션 환경에서
-              <strong style={{ color: 'var(--text)' }}> UI가 예측 가능하게 동작하도록</strong>{' '}
-              설계하고, 백엔드에서는 데이터가 정확하게 흐르도록 구조를 잡습니다.
+              새 도구는 직접 써 보고 판단합니다. Claude Code를 주 개발 도구로 쓰며
+              <strong style={{ color: 'var(--text)' }}> 서브에이전트 · 워크트리 · 프로젝트 메모리 · MCP</strong>를
+              실제 업무에 붙여 왔고, 그 경험을 사내 Agent 설계에 그대로 가져옵니다.
             </p>
           </div>
 

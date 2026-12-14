@@ -4,14 +4,14 @@ import photo from './증명사진.jpg'
 /* ──────────────────────────────────────────────
  *  이력서 데이터 — 실제 값으로 교체하세요.
  *  (File.docx 표준 이력서 양식 기반: 인적사항 · SKILLS ·
- *   학력 · 경력 · 주요활동 · 수상 · 어학 · 연수 · 병역)
+ *   학력 · 경력 · 주요활동 · 어학 · 연수 · 병역)
  * ────────────────────────────────────────────── */
 
 const profile = {
   nameKo: '김민재',
   nameHanja: '金玟載',
   nameEn: 'Kim Minjae',
-  position: 'AI / Full-Stack Developer',
+  position: 'AI Platform Engineer (Agent)',
   birth: '2001.10.30',
   address: '경기도 성남시 수정구 위례엘포트',
   phone: '010-2710-1829',
@@ -20,12 +20,34 @@ const profile = {
   portfolio : "https://kareawe.github.io"
 }
 
-const skills: { name: string; level: '상' | '중' | '하' }[] = [
-  { name: 'Java / Spring Boot', level: '상' },
-  { name: 'PostgreSQL / SQL', level: '상' },
-  { name: 'Python', level: '중' },
-  { name: 'React / TypeScript', level: '중' },
-  { name: 'Docker / Linux', level: '중' },
+const skills = [
+  'LLM Agent / MCP',
+  'Claude Code / FastMCP 서버 구현',
+  'Python',
+  'Docker / Linux',
+  'PostgreSQL / SQL',
+  'Java / Spring Boot',
+  'React / TypeScript',
+]
+
+/* 지원 직무에 맞춘 핵심 요약 — 목적 · 방법 · 결과 순서 */
+const summary = [
+  {
+    title: 'Agent 하네스와 격리 샌드박스를 직접 설계 · 배포',
+    body: '채팅 요청으로 LLM이 코드를 짜서 엑셀을 만드는 Agent의 하네스(루프 · 가드 · 결과 점검 · 세션)를 직접 만들고, 프로토타입부터 사내 챗봇 · 일본 고객사 PoC 배포까지 담당, 사내 약 30명이 500여 건 처리. 코드는 internal 망 · 비루트 · cap_drop · 실행별 메모리/OOM/proc 격리 샌드박스에서만 실행.',
+  },
+  {
+    title: '정책은 프롬프트가 아니라 코드로',
+    body: '지시문이 무시되는 규칙을 일본어 출력 검증 · 결과 점검(최대 2회 수정) · 어드민 런타임 한도 · 기본 꺼짐 기능 스위치로 옮김. 샌드박스에는 모델 · DB 키를 두지 않음.',
+  },
+  {
+    title: '비용과 실패를 보이게',
+    body: '대화 하나 770만 토큰 사례를 찾아 기록 줄이기로 입력 -52%(A/B 실측), 답변별 토큰 합계 표시. 9분 헛돌던 재시도를 원인별 재시도 · 부분 결과 전달로 바꿈.',
+  },
+  {
+    title: '망분리 온프레미스 운영',
+    body: 'KISA 점검 108개 중 96개 개선 후 전사 배포, 운영 장애(샌드박스 권한 3중 원인, 로그인 시계 차이, 3주간 멈춘 백업) 원인 규명과 수정.',
+  },
 ]
 
 const education = [
@@ -52,7 +74,13 @@ const career = [
     org: '애커튼테크놀로지서비스',
     role: 'AI 혁신 TF팀',
     tasks: [
-      'SKAX 제안 AI 개발 및 운영',
+      '엑셀 Agent 하네스(MCP) 직접 설계 · 구현 · 배포 — LLM 코드 실행용 격리 샌드박스, 실행 간 /proc · 메모리 격리, 악성 코드 공격 시험(인터넷 · DB 접속, root 권한, fork 폭탄 등 18종 차단 확인), 부하 측정(동시 30명 성공률 71% → 93%) 후 동시 실행 2→8 확대',
+      'Agent 정책 강제 — 결과 점검 · 다국어 출력 검증 · 어드민 런타임 한도(도구 호출 · 토큰 · 시간 · 수정 횟수) · 기본 꺼짐 기능 스위치',
+      'Agent 비용 · 안정성 — 기록 줄이기로 입력 토큰 -52%, 원인별 재시도와 부분 결과 전달로 장시간 작업 실패 대응',
+      '실제 LLM 다중 턴 시나리오 평가 하네스 작성 — 결과 파일로 채점하고, 도구 호출 경로는 JSONL trace로 따로 추적',
+      '실사용 약 30명 · 500여 건 — 한 요청에 문서 10개, 긴 프롬프트로 제한 우회 시도 등 예상 밖 사용을 확인, 한도와 격리를 프롬프트가 아닌 코드에 둔 근거가 됨',
+      'KISA 기준 보안 점검(108개 중 96개 개선) · 전사 배포 · 백업/복구 체계(rsnapshot · ReaR) 구축',
+      '운영 장애 대응 — 샌드박스 권한(경로 · NFS 그룹 · umask), OIDC 시계 차이 로그인 장애, 알림 없이 멈춘 백업',
     ],
   },
   {
@@ -78,11 +106,6 @@ const activities = [
     place: '카카오 엔터프라이즈 (FLOW)',
     content: 'Weaviate 벡터DB 기반 RAG 검색 시스템의 관리자 화면과 검색 UX 구현.',
   },
-]
-
-const awards = [
-  { date: '2024.08', title: '입선 (2024년 국민행복 서비스 발굴·창업 경진대회)' },
-  { date: '2024.06', title: '2차 팀미션 우수상 (우체국 예금 서포터즈)' },
 ]
 
 const languages = [
@@ -143,57 +166,39 @@ export default function Resume() {
             <SideTitle>SKILLS</SideTitle>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', marginTop: '1rem' }}>
               {skills.map((s) => (
-                <div key={s.name}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                    <span style={{ fontSize: '0.84rem', fontWeight: 500 }}>{s.name}</span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--accent)' }}>{s.level}</span>
-                  </div>
-                  <SkillBar level={s.level} />
-                </div>
+                <span key={s} style={{ fontSize: '0.84rem', fontWeight: 500 }}>{s}</span>
               ))}
             </div>
           </div>
         </aside>
 
-        {/* Right column — 학력 · 경력 · 활동 · 수상 · 어학 · 연수 · 병역 */}
+        {/* Right column — 학력 · 경력 · 활동 · 어학 · 연수 · 병역 */}
         <main style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
+          <Section title="핵심 요약" en="Summary" className="reveal">
+            {summary.map((m, i) => (
+              <div key={i}>
+                <strong style={{ fontSize: '0.92rem' }}>{m.title}</strong>
+                <p className="muted" style={{ fontSize: '0.85rem', marginTop: '0.25rem', lineHeight: 1.6 }}>{m.body}</p>
+              </div>
+            ))}
+          </Section>
+
+          <Section title="경력사항" en="Career" className="reveal">
+            {career.map((c, i) => (
+              <CareerEntry key={i} c={c} />
+            ))}
+          </Section>
+
           <Section title="학력사항" en="Education" className="reveal">
             {education.map((e, i) => (
               <Entry key={i} period={e.period} title={e.school} sub={e.detail} />
             ))}
           </Section>
 
-          <Section title="경력사항" en="Career" className="reveal">
-            {career.map((c, i) => (
-              <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '1rem' }} className="entry-grid">
-                <span className="entry-period">{c.period}</span>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap' }}>
-                    <strong style={{ fontSize: '0.95rem' }}>{c.org}</strong>
-                    <span className="tag tag-accent">{c.role}</span>
-                  </div>
-                  <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                    {c.tasks.map((t, j) => (
-                      <li key={j} className="muted" style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </Section>
 
           <Section title="주요활동" en="Activities" className="reveal">
             {activities.map((a, i) => (
               <Entry key={i} period={a.period} title={a.place} sub={a.content} />
-            ))}
-          </Section>
-
-          <Section title="수상내역" en="Awards" className="reveal">
-            {awards.map((a, i) => (
-              <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '1rem' }} className="entry-grid">
-                <span className="entry-period">{a.date}</span>
-                <span style={{ fontSize: '0.88rem' }}>{a.title}</span>
-              </div>
             ))}
           </Section>
 
@@ -349,6 +354,25 @@ export default function Resume() {
   )
 }
 
+function CareerEntry({ c }: { c: (typeof career)[number] }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '1rem' }} className="entry-grid">
+      <span className="entry-period">{c.period}</span>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <strong style={{ fontSize: '0.95rem' }}>{c.org}</strong>
+          <span className="tag tag-accent">{c.role}</span>
+        </div>
+        <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+          {c.tasks.map((t, j) => (
+            <li key={j} className="muted" style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
 function InfoRow({ k, v, href, last }: { k: string; v: string; href?: string; last?: boolean }) {
   return (
     <div
@@ -385,14 +409,6 @@ function SideTitle({ children }: { children: React.ReactNode }) {
   )
 }
 
-function SkillBar({ level }: { level: '상' | '중' | '하' }) {
-  const pct = level === '상' ? 92 : level === '중' ? 65 : 38
-  return (
-    <div style={{ height: 5, borderRadius: 99, background: 'var(--bg-soft)', overflow: 'hidden' }}>
-      <div style={{ width: `${pct}%`, height: '100%', background: 'var(--accent)', borderRadius: 99 }} />
-    </div>
-  )
-}
 
 function Section({
   title,
