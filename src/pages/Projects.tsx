@@ -148,33 +148,101 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 function ProposalDiagram() {
-  const sources = ['경쟁사 정보', '법률 데이터', '사내 RFP 이력']
-  const features = ['PPT 일관성 검토', '문맥 흐름 검토', '발표 스크립트 생성']
+  const box = (x: number, y: number, w: number, h: number, title: string, sub?: string, cls = '') => (
+    <g className={`tp-node ${cls}`}>
+      <rect x={x} y={y} width={w} height={h} rx={9} />
+      <text x={x + w / 2} y={sub ? y + h / 2 - 3 : y + h / 2 + 4} className="tp-t">{title}</text>
+      {sub && <text x={x + w / 2} y={y + h / 2 + 13} className="tp-s">{sub}</text>}
+    </g>
+  )
+  const label = (x: number, y: number, text: string) => (
+    <text x={x} y={y} className="tp-l">{text}</text>
+  )
   return (
-    <div className="arch">
-      <div className="arch-col">
-        <span className="arch-cap">Data Sources</span>
-        {sources.map((s) => (
-          <span key={s} className="arch-node">{s}</span>
-        ))}
-      </div>
-      <div className="arch-flow" aria-hidden><span /></div>
-      <div className="arch-col arch-core">
-        <span className="arch-cap">Connector</span>
-        <span className="arch-node arch-mcp">MCP</span>
-        <span className="arch-node arch-ai">전략 제안서 AI</span>
-      </div>
-      <div className="arch-flow" aria-hidden><span /></div>
-      <div className="arch-col">
-        <span className="arch-cap">Features</span>
-        {features.map((s) => (
-          <span key={s} className="arch-node">{s}</span>
-        ))}
-      </div>
-      <div className="arch-infra">
-        <span>On-prem Docker · 판교 DC</span>
-        <span>KISA 점검 · iptables</span>
-        <span>rsnapshot · ReaR 백업</span>
+    <div className="tp">
+      <svg viewBox="0 0 900 600" role="img" aria-label="제안서 AI 플랫폼 서버 구성과 데이터 흐름">
+        <defs>
+          <marker id="tp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" className="tp-head" />
+          </marker>
+          <marker id="tp-arrow-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" className="tp-head-b" />
+          </marker>
+        </defs>
+
+        {/* 바깥: 사용자 · 외부 서비스 · 빌드 — 각 선이 수평으로 들어가게 높이를 맞춤 */}
+        {box(20, 56, 160, 50, '사내 사용자', '웹 · 관리자 · PPT 애드인')}
+        {box(20, 114, 160, 36, 'Okta (외부)', undefined, 'tp-ext')}
+        {box(20, 154, 160, 36, 'Azure OpenAI (외부)', undefined, 'tp-ext')}
+        {box(20, 222, 160, 62, '빌드 서버', 'CI 빌드 → 사내 레지스트리', 'tp-ops')}
+
+        {/* 데이터센터 */}
+        <rect x={205} y={16} width={680} height={570} rx={14} className="tp-zone" />
+        <text x={225} y={36} className="tp-zone-t">판교 데이터센터 · 망분리 온프레미스</text>
+
+        {/* App 서버 */}
+        <rect x={225} y={48} width={300} height={232} rx={11} className="tp-server" />
+        <text x={240} y={68} className="tp-h">App 서버 · 운영</text>
+        {box(240, 78, 270, 30, 'nginx · iptables 허용 IP만', undefined, 'tp-sec')}
+        {box(240, 116, 270, 30, 'web · admin · backend')}
+        {box(240, 154, 270, 30, 'MCP 게이트웨이 4종 · 서버 20여 개')}
+        {box(240, 192, 130, 42, 'excel-sandbox', 'internal 망', 'tp-sec')}
+        {box(380, 192, 130, 42, 'Filebeat', '로그 수집')}
+        <text x={375} y={262} className="tp-s">Docker Compose · 레지스트리 이미지로 배포</text>
+
+        {/* DB · ELK · Staging */}
+        <rect x={610} y={48} width={255} height={76} rx={11} className="tp-server" />
+        <text x={625} y={68} className="tp-h">DB 서버</text>
+        <text x={737} y={100} className="tp-t">PostgreSQL · pgvector · Redis</text>
+
+        <rect x={610} y={142} width={255} height={76} rx={11} className="tp-server" />
+        <text x={625} y={162} className="tp-h">ELK 서버</text>
+        <text x={737} y={194} className="tp-t">Elasticsearch · Kibana</text>
+
+        <rect x={610} y={236} width={255} height={64} rx={11} className="tp-server tp-dim" />
+        <text x={625} y={256} className="tp-h">Staging 서버</text>
+        <text x={737} y={284} className="tp-s">올인원 검증 · 백업 대상 아님</text>
+
+        {/* NAS */}
+        <rect x={225} y={420} width={640} height={152} rx={11} className="tp-server" />
+        <text x={240} y={440} className="tp-h">NAS (NFS)</text>
+        {box(240, 452, 200, 104, '서비스 파일', '업로드 · 생성 파일')}
+        <g className="tp-node tp-backup">
+          <rect x={455} y={452} width={395} height={104} rx={9} />
+          <text x={652} y={474} className="tp-t">백업 저장소</text>
+          <text x={652} y={498} className="tp-s">서버별 rsnapshot 세대 → SSH push-only</text>
+          <text x={652} y={518} className="tp-s">ReaR OS 백업 · 실제 복구 테스트</text>
+          <text x={652} y={538} className="tp-s">ES 스냅샷 4시간 · 월 1회 아카이브 (SLM)</text>
+        </g>
+
+        {/* 서비스 흐름 */}
+        <g className="tp-edge">
+          <line x1={180} y1={88} x2={238} y2={93} markerEnd="url(#tp-arrow)" />
+          <line x1={240} y1={131} x2={182} y2={131} markerEnd="url(#tp-arrow)" />
+          <line x1={240} y1={169} x2={182} y2={172} markerEnd="url(#tp-arrow)" />
+          <line x1={180} y1={253} x2={223} y2={253} markerEnd="url(#tp-arrow)" />
+          <line x1={510} y1={131} x2={608} y2={90} markerEnd="url(#tp-arrow)" />
+          <line x1={510} y1={213} x2={608} y2={182} markerEnd="url(#tp-arrow)" />
+          <line x1={300} y1={280} x2={300} y2={450} markerEnd="url(#tp-arrow)" />
+        </g>
+        {/* 백업 흐름 */}
+        <g className="tp-edge tp-edge-backup">
+          <line x1={490} y1={280} x2={490} y2={450} markerEnd="url(#tp-arrow-b)" />
+          <polyline points="865,86 880,86 880,400 800,400 800,450" markerEnd="url(#tp-arrow-b)" />
+          <polyline points="865,180 880,180" />
+        </g>
+        {label(209, 80, 'HTTPS')}
+        {label(560, 98, 'SQL · 캐시')}
+        {label(560, 186, '로그')}
+        {label(300, 360, '파일 읽기 · 쓰기')}
+        {label(490, 360, 'rsnapshot · ReaR')}
+        {label(836, 392, 'DB · ES 스냅샷')}
+      </svg>
+      <div className="tp-legend">
+        <span><i className="tp-k tp-k-flow" />서비스 흐름</span>
+        <span><i className="tp-k tp-k-backup" />백업 흐름</span>
+        <span><i className="tp-k tp-k-sec" />보안 경계</span>
+        <span>빌드 서버의 이미지는 운영 · Staging 서버가 함께 받아 씀</span>
       </div>
     </div>
   )
@@ -260,6 +328,11 @@ function ExcelAgentDiagram() {
 
       <section className="hx-stage">
         <header><b>3</b> run_python → 격리 샌드박스 → 결과 점검 <em>Sandbox + post-check</em></header>
+        <div className="hx-lib">
+          <strong>run_python 안의 도우미 라이브러리 — 함수 70개</strong>
+          <span>모델에는 도구 7종만 주고, 기능은 코드에서 조합</span>
+          <code>xlfill · xlclean · xlchart · xlcompare · xlmask 외</code>
+        </div>
         <div className="hx-sandbox">
           <div className="hx-box hx-code">
             <strong>excel-sandbox 컨테이너</strong>
@@ -290,7 +363,7 @@ function ExcelAgentDiagram() {
         <header><b>4</b> 턴 마무리 <em>Turn end</em></header>
         <div className="hx-grid4">
           <div className="hx-box hx-code">
-            <strong>일본어 관문</strong>
+            <strong>일본어 출력 검증</strong>
             <span>결과 파일 · 답변의 한글을 일괄 치환, 고치기 전 초안 삭제</span>
           </div>
           <div className="hx-box hx-code">

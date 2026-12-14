@@ -201,7 +201,7 @@ export default function Home() {
           <div className="card reveal">
             <p className="muted" style={{ lineHeight: 1.9 }}>
               <strong style={{ color: 'var(--text)' }}>"지시했다"와 "지켜진다"는 다릅니다.</strong>{' '}
-              Agent에 지시문으로 적은 규칙이 무시되는 것을 여러 번 보고, 꼭 지켜야 하는 것은 샌드박스·관문·한도 같은
+              Agent에 지시문으로 적은 규칙이 무시되는 것을 여러 번 보고, 꼭 지켜야 하는 것은 샌드박스·출력 검증·한도 같은
               시스템으로 옮겼습니다. 망분리된 온프레미스 환경에서 보안 점검과 장애 대응을 하며 이 기준을 굳혔습니다.
             </p>
             <div style={{ height: 1, background: 'var(--border)', margin: '1.4rem 0' }} />
