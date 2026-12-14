@@ -2,40 +2,40 @@ import './PortfolioPdf.css'
 
 const projects = [
   {
-    title: '반도체 공정 대시보드 프로젝트',
-    subtitle: 'SK AX 기업 연계 프로젝트',
-    role: '백엔드 · 데이터 처리 구조 설계',
+    title: '코드 실행 Agent와 격리 샌드박스',
+    subtitle: '사내 AI 플랫폼 · 개발 서버 · 일본 고객사 PoC',
+    role: '설계 · 구현 · 배포 · 운영',
     problem:
-      '다수 사용자의 동시 조회 환경에서 공정 데이터 응답 지연과 병목 가능성이 존재했습니다.',
+      'LLM이 짠 코드를 사내 서버에서 실행해 엑셀을 만들어야 했습니다. 코드가 인터넷·DB에 닿거나, 한 실행이 서버를 죽이거나, 다른 사용자의 파일을 보면 안 됐고, 지시문에 적은 규칙은 모델이 자주 어겼습니다.',
     solution:
-      'PostgreSQL 기반 데이터 구조와 API 흐름을 설계하고 로그 모니터링 기반으로 병목 구간과 장애 발생 가능성을 점검했습니다.',
+      'internal 망 · 비루트 · 읽기 전용 · cap_drop 샌드박스에서만 코드를 실행하고, 실행마다 /proc 노출 차단 · 메모리 상한 · OOM 우선순위 · 프로세스 그룹 정리를 넣었습니다. 지켜야 할 규칙은 관문 · 결과 점검(최대 2회 수정) · 어드민 런타임 한도 · 기본 꺼짐 스위치로 코드에 옮겼습니다.',
     result:
-      '실시간 조회 환경에서도 안정적인 응답이 가능하도록 데이터 처리 흐름과 운영 안정성을 고려했습니다.',
-    stack: ['PostgreSQL', 'Spring Boot', 'API', 'Monitoring'],
+      '부하 측정(동시 30명 성공률 71% → 93%) 후 동시 실행 2→8 확대, 실제 LLM 평가 16개 중 15개 통과, 기록 줄이기로 입력 토큰 -52%(A/B 실측), 9분 헛돌던 재시도를 원인별 재시도 · 부분 결과 전달로 교체, 운영 장애 원인 3가지(경로 · NFS 그룹 · umask) 규명·수정.',
+    stack: ['Python', 'MCP', 'Azure OpenAI', 'Docker', 'Linux'],
   },
   {
-    title: '사내 문서 기반 챗봇 프로젝트',
-    subtitle: '가천 SW아카데미',
-    role: 'RAG 검색 구조 · 백엔드 API 구현',
+    title: 'SK AX 제안서 AI 플랫폼 — 보안 · 배포 · 운영',
+    subtitle: '망분리 온프레미스 · MCP 서버 20여 개',
+    role: '기능 개발 · 보안 점검 · 배포 · 운영',
     problem:
-      '검색 요청 증가에 따라 응답 속도 저하와 동일 질문 반복 문제가 발생했습니다.',
+      '전사 배포 전에 KISA 기준 보안 검증이 필요했고, NAS를 마운트하는 백업 구조는 네트워크 장애가 곧 서버 장애가 되는 위험이 있었습니다.',
     solution:
-      'FAQ·일반대화·문서검색 분기 구조를 설계하고 Redis 기반 캐시 구조와 검색 로직 최적화를 적용했습니다.',
+      'iptables(DOCKER-USER) 허용 IP 규칙 · 인증키 권한 정리로 점검 항목을 개선하고, 서버별 rsnapshot + SSH push 백업과 ReaR OS 백업으로 바꿨습니다. 알림 없이 3주간 멈춘 백업(비밀번호 만료로 cron 미실행)과 OIDC 시계 차이 로그인 장애의 원인을 찾아 고쳤습니다.',
     result:
-      '반복 요청 처리 속도를 개선하고 응답 안정성과 검색 정확도를 함께 향상시켰습니다.',
-    stack: ['RAG', 'Redis', 'PostgreSQL', 'API'],
+      'KISA 점검 108개 중 96개 개선 · 12개 소명 후 전사 배포, 실제 복구 테스트로 백업 검증, "성공 기록 확인" 방식으로 운영 점검 변경.',
+    stack: ['MCP', 'FastAPI', 'Redis', 'Docker', 'iptables', 'rsnapshot', 'ReaR'],
   },
   {
-    title: '전세사기 예방 플랫폼 프로젝트',
-    subtitle: 'OCR 기반 위험 분석',
-    role: '데이터 추출 · 위험 분석 로직 구현',
+    title: '반도체 공정 지연 위험 재조정 시스템',
+    subtitle: 'SKALA · SK AX 기업 연계 프로젝트',
+    role: 'Backend · 외부 AI 에이전트 연동',
     problem:
-      '등기부등본 을구 파싱 과정에서 문서의 형식, 선명도, 해상도 차이로 OCR 인식 정확도가 낮았습니다.',
+      '외부 재조정 에이전트 호출이 502로 실패해 연동 장애처럼 보였지만, 실제로는 재예측으로 바뀐 위험 ID와 그룹이 들고 있던 옛 ID가 어긋난 데이터 문제였습니다.',
     solution:
-      '이미지 전처리와 데이터 검증 로직을 개선해 근저당권·채권최고액 등 핵심 데이터 추출 정확도를 높였습니다.',
+      'AI 호출 실패를 의미 단위로 나눠 404·409는 "처리할 수 없는 데이터 상태", 진짜 5xx만 연동 장애로 올리고, 같은 대기열 필터를 그룹 생성과 재동기화 양쪽에 적용했습니다.',
     result:
-      '사용자가 계약 전 위험 요소를 직관적으로 확인할 수 있는 분석 구조를 구현했습니다.',
-    stack: ['OCR', 'Data Validation', 'Risk Analysis'],
+      '502 남발을 없애 장애와 데이터 상태를 구분할 수 있게 했고, 재조정안 생성까지 전 흐름을 검증했습니다.',
+    stack: ['Spring Boot', 'PostgreSQL', 'External AI API'],
   },
 ]
 
@@ -45,28 +45,28 @@ function PortfolioPdf() {
       <section className="a4-page">
         <header className="hero-section">
           <div>
-            <p className="eyebrow">FULL-STACK PORTFOLIO</p>
+            <p className="eyebrow">AI PLATFORM · AGENT PORTFOLIO</p>
             <h1>
-              데이터 흐름과 운영 안정성을
+              Agent가 안심하고 일할 환경을
               <br />
-              설계하는 김민재입니다.
+              만드는 김민재입니다.
             </h1>
             <p className="hero-desc">
-              금융수학 기반의 데이터 이해와 백엔드 개발 경험을 바탕으로
-              데이터 정합성, 응답 안정성, 운영 환경을 함께 고려하는 개발을
-              지향합니다.
+              사내 AI 플랫폼에서 LLM이 짠 코드를 실행하는 Agent와 격리
+              샌드박스를 만들고 운영합니다. 규칙은 프롬프트가 아니라 시스템으로
+              지켜지게 만듭니다.
             </p>
           </div>
 
           <div className="hero-card">
             <p>Position</p>
-            <strong>Full-Stack Developer</strong>
+            <strong>AI Platform Engineer (Agent)</strong>
             <span>
-              Data Reliability
+              Agent Runtime · Sandbox
               <br />
-              Stable API
+              Policy as Code
               <br />
-              SQL · Redis · Monitoring
+              Cost · Eval · Ops
             </span>
           </div>
         </header>
@@ -78,18 +78,15 @@ function PortfolioPdf() {
           </div>
 
           <div className="highlight-box">
-            <strong>
-              빠른 기능 구현보다 중요한 것은 안정적으로 동작하는 구조라고
-              생각합니다.
-            </strong>
+            <strong>"지시했다"와 "지켜진다"는 다릅니다.</strong>
             <p>
-              저는 데이터가 정확하게 흐르고, 서비스가 안정적으로 동작하는
-              구조를 고민하는 개발자입니다. 프로젝트를 진행하며 단순히 기능을
-              구현하는 것보다 데이터 정합성, 응답 안정성, 운영 환경에서 발생할
-              수 있는 병목을 함께 고려하는 것이 중요하다고 느꼈습니다.
-              금융수학 전공을 바탕으로 데이터와 서비스 흐름을 이해하고,
-              백엔드 개발 경험을 통해 안정적인 시스템 구조를 설계하는 역량을
-              키워왔습니다.
+              엑셀 Agent를 만들며 지시문에 적은 규칙이 반복해서 무시되는 것을
+              봤습니다. 그래서 꼭 지켜야 하는 것은 샌드박스 · 관문 · 한도 같은
+              시스템으로 옮겼고, 비용과 실패 지점은 trace와 토큰 합계로 보이게
+              만들었습니다. 망분리된 온프레미스 환경에서 KISA 보안 점검과 장애
+              대응을 하며 이 기준을 굳혔습니다. Claude Code를 주 개발 도구로 쓰며
+              서브에이전트 · 워크트리 · 프로젝트 메모리 · MCP를 실제 업무에
+              붙여 온 경험도 Agent 설계에 그대로 가져옵니다.
             </p>
           </div>
         </section>
@@ -102,20 +99,20 @@ function PortfolioPdf() {
 
           <div className="strength-grid">
             <div>
-              <strong>Data Reliability</strong>
-              <p>데이터 정합성과 검증 로직을 고려한 처리 구조 설계</p>
+              <strong>Sandbox Isolation</strong>
+              <p>망 · 권한 · 자원 · 실행 간 격리로 LLM 코드 실행</p>
             </div>
             <div>
-              <strong>Stable Response</strong>
-              <p>동시 조회 환경에서의 응답 안정성 개선 경험</p>
+              <strong>Policy as Code</strong>
+              <p>관문 · 결과 점검 · 런타임 한도 · 기능 스위치</p>
             </div>
             <div>
-              <strong>Cache Strategy</strong>
-              <p>Redis 기반 반복 요청 처리 및 응답 속도 개선</p>
+              <strong>Cost · Reliability</strong>
+              <p>입력 토큰 -52%, 원인별 재시도 · 부분 결과 전달</p>
             </div>
             <div>
-              <strong>Monitoring</strong>
-              <p>로그 기반 병목 구간 점검과 운영 안정성 개선</p>
+              <strong>Ops · Incident</strong>
+              <p>KISA 점검, 권한 · 시계 · 백업 장애 원인 규명</p>
             </div>
           </div>
         </section>
@@ -210,20 +207,20 @@ function PortfolioPdf() {
 
           <div className="tech-grid">
             <div>
-              <strong>Backend</strong>
-              <p>Spring Boot, Java, Python, REST API</p>
+              <strong>Agent Platform</strong>
+              <p>LLM Agent · Tool Calling, MCP, Code Sandbox, Scenario Eval, Claude Code</p>
             </div>
             <div>
-              <strong>Database</strong>
-              <p>PostgreSQL, SQL, Data Modeling</p>
+              <strong>Backend · Data</strong>
+              <p>Python · FastAPI, Spring Boot, PostgreSQL, Redis</p>
             </div>
             <div>
               <strong>Infra · Operation</strong>
-              <p>Linux, Docker, Kubernetes, Log Monitoring</p>
+              <p>Linux, Docker, iptables, rsnapshot · ReaR, ELK</p>
             </div>
             <div>
               <strong>Data · AI</strong>
-              <p>RAG, OCR, Redis Cache, Data Validation</p>
+              <p>Azure OpenAI, RAG, OCR, XGBoost · SHAP</p>
             </div>
           </div>
         </section>
@@ -231,9 +228,9 @@ function PortfolioPdf() {
         <section className="closing-section">
           <h2>제가 만들고 싶은 가치</h2>
           <p>
-            앞으로도 데이터의 정확성과 서비스의 안정성을 함께 고려하는 개발자가
-            되고 싶습니다. 프론트엔드부터 API, 데이터베이스, 캐시, 모니터링
-            구조까지 함께 이해하며 사용자가 신뢰할 수 있는 서비스를 만드는 데
+            Agent에게 일을 맡기려면 먼저 안심하고 맡길 수 있는 환경이 있어야
+            합니다. 금융 수준의 보안 기준을 지키면서도 Agent가 실제로 쓸모 있게
+            일하도록, 격리 · 정책 · 관측 · 평가를 갖춘 실행 환경을 만드는 데
             집중하겠습니다.
           </p>
         </section>

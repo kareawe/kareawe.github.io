@@ -106,9 +106,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       )}
 
       {/* Key UI or architecture */}
-      {project.diagram === 'proposal-ai' ? (
+      {project.diagram ? (
         <Block label="시스템 구조" en="Architecture">
-          <ProposalDiagram />
+          {project.diagram === 'excel-agent' ? <ExcelAgentDiagram /> : <ProposalDiagram />}
           <p style={{ fontSize: '0.72rem', color: 'var(--text-faint)', marginTop: '0.6rem', textAlign: 'center' }}>
             🔒 사내 보안 정책으로 실제 화면 대신 구조도로 대체합니다
           </p>
@@ -175,6 +175,39 @@ function ProposalDiagram() {
         <span>On-prem Docker · 판교 DC</span>
         <span>KISA 점검 · iptables</span>
         <span>rsnapshot · ReaR 백업</span>
+      </div>
+    </div>
+  )
+}
+
+function ExcelAgentDiagram() {
+  const entry = ['웹 채팅 (ko · ja · en)', '파일 업로드', 'Supervisor 의도 분류']
+  const sandbox = ['internal 망 · 인터넷/DB 차단', '비루트 · 읽기 전용 · cap_drop', '실행별 메모리 · OOM · /proc 격리']
+  return (
+    <div className="arch">
+      <div className="arch-col">
+        <span className="arch-cap">Entry</span>
+        {entry.map((s) => (
+          <span key={s} className="arch-node">{s}</span>
+        ))}
+      </div>
+      <div className="arch-flow" aria-hidden><span /></div>
+      <div className="arch-col arch-core">
+        <span className="arch-cap">Agent Loop (MCP)</span>
+        <span className="arch-node arch-mcp">도구 호출 · 한도</span>
+        <span className="arch-node arch-ai">결과 점검 → 수정</span>
+      </div>
+      <div className="arch-flow" aria-hidden><span /></div>
+      <div className="arch-col">
+        <span className="arch-cap">Code Sandbox</span>
+        {sandbox.map((s) => (
+          <span key={s} className="arch-node">{s}</span>
+        ))}
+      </div>
+      <div className="arch-infra">
+        <span>어드민 런타임 한도</span>
+        <span>답변별 토큰 합계 · JSONL trace</span>
+        <span>기능 스위치 (기본 꺼짐)</span>
       </div>
     </div>
   )

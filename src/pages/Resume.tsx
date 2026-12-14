@@ -11,7 +11,7 @@ const profile = {
   nameKo: '김민재',
   nameHanja: '金玟載',
   nameEn: 'Kim Minjae',
-  position: 'AI / Full-Stack Developer',
+  position: 'AI Platform Engineer (Agent)',
   birth: '2001.10.30',
   address: '경기도 성남시 수정구 위례엘포트',
   phone: '010-2710-1829',
@@ -21,11 +21,32 @@ const profile = {
 }
 
 const skills: { name: string; level: '상' | '중' | '하' }[] = [
+  { name: 'Python', level: '중' },
+  { name: 'LLM Agent / MCP', level: '중' },
+  { name: 'Docker / Linux', level: '중' },
   { name: 'Java / Spring Boot', level: '상' },
   { name: 'PostgreSQL / SQL', level: '상' },
-  { name: 'Python', level: '중' },
   { name: 'React / TypeScript', level: '중' },
-  { name: 'Docker / Linux', level: '중' },
+]
+
+/* 지원 직무에 맞춘 핵심 요약 — 목적 · 방법 · 결과 순서 */
+const summary = [
+  {
+    title: 'LLM 코드 실행 Agent와 격리 샌드박스를 운영 배포',
+    body: '채팅 요청으로 LLM이 코드를 짜서 엑셀을 만드는 Agent를 프로토타입부터 사내 챗봇 · 일본 고객사 PoC 배포까지 담당. 코드는 internal 망 · 비루트 · cap_drop · 실행별 메모리/OOM/proc 격리 샌드박스에서만 실행.',
+  },
+  {
+    title: '정책은 프롬프트가 아니라 코드로',
+    body: '지시문이 무시되는 규칙을 관문(일본어 검사) · 결과 점검(최대 2회 수정) · 어드민 런타임 한도 · 기본 꺼짐 기능 스위치로 옮김.',
+  },
+  {
+    title: '비용과 실패를 보이게',
+    body: '대화 하나 770만 토큰 사례를 찾아 기록 줄이기로 입력 -52%(A/B 실측), 답변별 토큰 합계 표시. 9분 헛돌던 재시도를 원인별 재시도 · 부분 결과 전달로 바꿈.',
+  },
+  {
+    title: '망분리 온프레미스 운영',
+    body: 'KISA 점검 108개 중 96개 개선 후 전사 배포, 운영 장애(샌드박스 권한 3중 원인, 로그인 시계 차이, 3주간 멈춘 백업) 원인 규명과 수정.',
+  },
 ]
 
 const education = [
@@ -52,7 +73,12 @@ const career = [
     org: '애커튼테크놀로지서비스',
     role: 'AI 혁신 TF팀',
     tasks: [
-      'SKAX 제안 AI 개발 및 운영',
+      '엑셀 Agent(MCP) 설계 · 구현 · 운영 배포 — LLM 코드 실행용 격리 샌드박스, 실행 간 /proc · 메모리 격리, 부하 측정(동시 30명 성공률 71% → 93%) 후 동시 실행 2→8 확대',
+      'Agent 정책 강제 — 결과 점검 · 다국어 관문 · 어드민 런타임 한도(도구 호출 · 토큰 · 시간 · 수정 횟수) · 기본 꺼짐 기능 스위치',
+      'Agent 비용 · 안정성 — 기록 줄이기로 입력 토큰 -52%, 원인별 재시도와 부분 결과 전달로 장시간 작업 실패 대응',
+      '실제 LLM 다중 턴 시나리오 평가 하네스(결과 파일 기준 채점) 작성',
+      'KISA 기준 보안 점검(108개 중 96개 개선) · 전사 배포 · 백업/복구 체계(rsnapshot · ReaR) 구축',
+      '운영 장애 대응 — 샌드박스 권한(경로 · NFS 그룹 · umask), OIDC 시계 차이 로그인 장애, 알림 없이 멈춘 백업',
     ],
   },
   {
@@ -157,30 +183,27 @@ export default function Resume() {
 
         {/* Right column — 학력 · 경력 · 활동 · 수상 · 어학 · 연수 · 병역 */}
         <main style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
+          <Section title="핵심 요약" en="Summary" className="reveal">
+            {summary.map((m, i) => (
+              <div key={i}>
+                <strong style={{ fontSize: '0.92rem' }}>{m.title}</strong>
+                <p className="muted" style={{ fontSize: '0.85rem', marginTop: '0.25rem', lineHeight: 1.6 }}>{m.body}</p>
+              </div>
+            ))}
+          </Section>
+
+          <Section title="경력사항" en="Career" className="reveal">
+            {career.map((c, i) => (
+              <CareerEntry key={i} c={c} />
+            ))}
+          </Section>
+
           <Section title="학력사항" en="Education" className="reveal">
             {education.map((e, i) => (
               <Entry key={i} period={e.period} title={e.school} sub={e.detail} />
             ))}
           </Section>
 
-          <Section title="경력사항" en="Career" className="reveal">
-            {career.map((c, i) => (
-              <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '1rem' }} className="entry-grid">
-                <span className="entry-period">{c.period}</span>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap' }}>
-                    <strong style={{ fontSize: '0.95rem' }}>{c.org}</strong>
-                    <span className="tag tag-accent">{c.role}</span>
-                  </div>
-                  <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                    {c.tasks.map((t, j) => (
-                      <li key={j} className="muted" style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </Section>
 
           <Section title="주요활동" en="Activities" className="reveal">
             {activities.map((a, i) => (
@@ -345,6 +368,25 @@ export default function Resume() {
           .photo-slot { max-width: 130px !important; margin-bottom: 1rem !important; }
         }
       `}</style>
+    </div>
+  )
+}
+
+function CareerEntry({ c }: { c: (typeof career)[number] }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '1rem' }} className="entry-grid">
+      <span className="entry-period">{c.period}</span>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <strong style={{ fontSize: '0.95rem' }}>{c.org}</strong>
+          <span className="tag tag-accent">{c.role}</span>
+        </div>
+        <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+          {c.tasks.map((t, j) => (
+            <li key={j} className="muted" style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{t}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }
