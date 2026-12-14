@@ -2,7 +2,7 @@ import './PortfolioPdf.css'
 
 const projects = [
   {
-    title: '코드 실행 Agent와 격리 샌드박스',
+    title: 'Agent 하네스와 격리 샌드박스',
     subtitle: '사내 AI 플랫폼 · 개발 서버 · 일본 고객사 PoC',
     role: '설계 · 구현 · 배포 · 운영',
     problem:
@@ -104,7 +104,7 @@ function PortfolioPdf() {
             </div>
             <div>
               <strong>Policy as Code</strong>
-              <p>관문 · 결과 점검 · 런타임 한도 · 기능 스위치</p>
+              <p>관문 · 결과 점검 · 런타임 한도 · 비밀 키 미노출</p>
             </div>
             <div>
               <strong>Cost · Reliability</strong>

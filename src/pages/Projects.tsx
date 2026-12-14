@@ -181,34 +181,134 @@ function ProposalDiagram() {
 }
 
 function ExcelAgentDiagram() {
-  const entry = ['웹 채팅 (ko · ja · en)', '파일 업로드', 'Supervisor 의도 분류']
-  const sandbox = ['internal 망 · 인터넷/DB 차단', '비루트 · 읽기 전용 · cap_drop', '실행별 메모리 · OOM · /proc 격리']
+  const setup = [
+    { t: '파일 수집 · 변환', d: 'PDF · 스캔 OCR · Office · 이미지 · zip' },
+    { t: '큰 작업 판정', d: 'RFP · 20쪽 이상이면 5분 → 20분' },
+    { t: '양식 질문 판단', d: '새 결과물이면 양식부터 묻기' },
+    { t: '지난 턴 기록 압축', d: '도구 결과 · 코드 앞뒤만 (-52%)' },
+  ]
+  const guards = ['시간', '토큰', '도구 호출 수', '고치기 횟수']
+  const tools = [
+    { g: '읽기', items: ['list_files', 'read_document', 'query_table', 'view_image'] },
+    { g: '추출 · 점검', items: ['extract_fields', 'audit_excel'] },
+    { g: '실행', items: ['run_python'] },
+  ]
+  const fixes = ['서식 표 바로잡기', '차트 축 복구', '수식 재계산', '열 너비 보정']
+  const warns = ['수식 손실', '합계 값 박힘', '분석 값 박힘', '계산 불일치', '순환 참조', '양식 손상', '슬라이서 손실', '언어(한글 섞임)']
+  const stops = ['answered', 'timeout', 'token_budget', 'tool_budget', 'check_budget', 'llm_error']
+
   return (
-    <div className="arch">
-      <div className="arch-col">
-        <span className="arch-cap">Entry</span>
-        {entry.map((s) => (
-          <span key={s} className="arch-node">{s}</span>
-        ))}
+    <div className="hx">
+      <div className="hx-legend">
+        <span><i className="hx-dot hx-dot-code" />코드로 강제 (결정적)</span>
+        <span><i className="hx-dot hx-dot-llm" />LLM 판단 (확률적)</span>
       </div>
-      <div className="arch-flow" aria-hidden><span /></div>
-      <div className="arch-col arch-core">
-        <span className="arch-cap">Agent Loop (MCP)</span>
-        <span className="arch-node arch-mcp">도구 호출 · 한도</span>
-        <span className="arch-node arch-ai">결과 점검 → 수정</span>
+
+      <div className="hx-entry">
+        <span className="hx-pill">웹 채팅 · ko/ja/en</span>
+        <span className="hx-arrow">→</span>
+        <span className="hx-pill">Backend 대화 엔진</span>
+        <span className="hx-arrow">→</span>
+        <span className="hx-pill hx-code">MCP excel_run_task</span>
+        <span className="hx-note">어드민 런타임 한도 · 기능 스위치(기본 꺼짐)</span>
       </div>
-      <div className="arch-flow" aria-hidden><span /></div>
-      <div className="arch-col">
-        <span className="arch-cap">Code Sandbox</span>
-        {sandbox.map((s) => (
-          <span key={s} className="arch-node">{s}</span>
-        ))}
-      </div>
-      <div className="arch-infra">
-        <span>어드민 런타임 한도</span>
-        <span>답변별 토큰 합계 · JSONL trace</span>
-        <span>기능 스위치 (기본 꺼짐)</span>
-      </div>
+      <div className="hx-down" aria-hidden><span /></div>
+
+      <section className="hx-stage">
+        <header><b>1</b> 턴 준비 <em>Turn setup</em></header>
+        <div className="hx-grid4">
+          {setup.map((s) => (
+            <div key={s.t} className="hx-box hx-code">
+              <strong>{s.t}</strong>
+              <span>{s.d}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <div className="hx-down" aria-hidden><span /></div>
+
+      <section className="hx-stage hx-loop">
+        <header><b>2</b> Agent 루프 <em>Agent loop · 도구를 안 부를 때까지 반복</em></header>
+        <div className="hx-loop-row">
+          <div className="hx-box hx-code">
+            <strong>가드 (매 반복)</strong>
+            <div className="hx-tags">
+              {guards.map((g) => <span key={g}>{g}</span>)}
+            </div>
+            <span>2분 남으면 마무리 안내 · 넘으면 도구를 막고 답변 강제</span>
+          </div>
+          <span className="hx-arrow">→</span>
+          <div className="hx-box hx-llm">
+            <strong>LLM 호출</strong>
+            <span>gpt-6-sol · Responses API</span>
+            <span>대기 120~600초 · 429/5xx만 재시도</span>
+          </div>
+          <span className="hx-arrow">→</span>
+          <div className="hx-box">
+            <strong>도구 7종</strong>
+            {tools.map((t) => (
+              <div key={t.g} className="hx-toolrow">
+                <em>{t.g}</em>
+                <code>{t.items.join(' · ')}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="hx-back">↺ 점검 경고가 붙으면 다시 루프로 — 고치기는 최대 2번, 넘으면 남은 경고를 알리고 종료</div>
+      </section>
+      <div className="hx-down" aria-hidden><span /></div>
+
+      <section className="hx-stage">
+        <header><b>3</b> run_python → 격리 샌드박스 → 결과 점검 <em>Sandbox + post-check</em></header>
+        <div className="hx-sandbox">
+          <div className="hx-box hx-code">
+            <strong>excel-sandbox 컨테이너</strong>
+            <span>internal 망(인터넷 · DB 차단) · 토큰 인증</span>
+            <span>비루트 · 읽기 전용 루트 · cap_drop ALL</span>
+            <span>실행별 메모리 상한 · OOM 우선 · /proc 차단</span>
+            <span>동시 실행 슬롯 · 자리 없으면 503</span>
+          </div>
+          <span className="hx-arrow">→</span>
+          <div className="hx-box hx-code">
+            <strong>자동 보정</strong>
+            <ol className="hx-steps">
+              {fixes.map((f) => <li key={f}>{f}</li>)}
+            </ol>
+          </div>
+          <span className="hx-arrow">→</span>
+          <div className="hx-box hx-code">
+            <strong>경고 8종 → 모델에게 반환</strong>
+            <div className="hx-tags">
+              {warns.map((w) => <span key={w}>{w}</span>)}
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="hx-down" aria-hidden><span /></div>
+
+      <section className="hx-stage">
+        <header><b>4</b> 턴 마무리 <em>Turn end</em></header>
+        <div className="hx-grid4">
+          <div className="hx-box hx-code">
+            <strong>일본어 관문</strong>
+            <span>결과 파일 · 답변의 한글을 일괄 치환, 고치기 전 초안 삭제</span>
+          </div>
+          <div className="hx-box hx-code">
+            <strong>바뀐 시트 비교</strong>
+            <span>턴 전후 시트 지문으로 새로 만든 · 고친 시트만 표시</span>
+          </div>
+          <div className="hx-box hx-code">
+            <strong>종료 사유</strong>
+            <div className="hx-tags hx-mono">
+              {stops.map((s) => <span key={s}>{s}</span>)}
+            </div>
+          </div>
+          <div className="hx-box hx-code">
+            <strong>관측</strong>
+            <span>JSONL trace · 답변별 토큰 합계 · 파일 카드 1장</span>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

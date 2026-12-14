@@ -43,7 +43,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'excel-agent',
-    title: '코드 실행 Agent와 격리 샌드박스',
+    title: 'Agent 하네스와 격리 샌드박스',
     subtitle: '사내 AI 플랫폼 · 엑셀 에이전트',
     badge: '현업 · 개발 서버 · 일본 PoC 배포',
     featured: true,
@@ -51,8 +51,8 @@ export const projects: Project[] = [
     summary:
       '채팅에 파일을 올리고 말로 요청하면, LLM이 코드를 짜서 엑셀을 만들고 고치는 Agent입니다. LLM이 쓴 코드를 운영 서버에서 안전하게 돌리는 샌드박스, Agent가 지켜야 할 한도와 점검 규칙, 비용 관측, 끊김 대응까지 Agent를 서비스에 붙이는 데 필요한 기반을 직접 만들고 운영했습니다.',
     highlights: [
+      'Agent 하네스 직접 설계 (루프 · 가드 · 결과 점검)',
       'LLM 코드 실행을 망·권한·자원 단위로 격리',
-      '프롬프트 대신 코드로 정책 강제',
       'A/B 실측 입력 토큰 52% 절감',
       '운영 장애 원인 3가지 규명 · 수정',
     ],
@@ -64,6 +64,18 @@ export const projects: Project[] = [
     diagram: 'excel-agent',
     troubles: [
       {
+        title: 'Agent 하네스 직접 설계 — 루프 · 가드 · 세션 · 컨텍스트',
+        problem:
+          '엑셀 작업은 코드 실행 → 결과 파일 확인 → 수정이 여러 번 반복됨. 언제 멈출지, 결과를 무엇으로 검사할지, 지난 대화를 얼마나 넘길지를 하네스가 정해야 했음.',
+        actions: [
+          '한 턴 루프를 직접 작성: 매 반복 가드(시간 · 토큰 · 도구 호출 · 고치기 횟수), 2분 남으면 마무리 안내, 한도를 넘으면 도구를 막고(tool_choice=none) 답변 강제, 종료 사유 6종 기록',
+          '도구는 7종만 노출(읽기 4 · 추출/점검 2 · 코드 실행 1). 코드 실행 결과에 하네스가 자동 보정 4단계와 경고 8종을 붙여 모델이 스스로 고치게 함',
+          '세션: 대화별 작업 폴더(inputs · outputs), 대화 언어 · 양식 질문 상태를 세션에 저장. 컨텍스트: 지난 턴 도구 결과 · 코드는 앞뒤만 남김',
+          'LLM 호출을 인터페이스(LLMClient)로 감싸 실제 모델(Responses API)과 테스트용 가짜 모델을 교체 — 단위 테스트는 LLM 비용 없이 실행',
+        ],
+        result: '같은 하네스로 사내 챗봇과 일본 고객사 PoC에서 동작. Chat Completions → Responses API 전환은 LLM 클라이언트 안에서 처리',
+      },
+      {
         title: 'LLM이 짠 코드를 운영 서버에서 안전하게 실행하기',
         problem:
           'Agent가 만든 파이썬 코드를 사내 서버에서 돌려야 했음. 잘못 짠 코드나 악의적 입력이 DB·인터넷에 닿거나, 한 사용자의 실행이 서버 전체를 죽이거나, 다른 사용자의 파일을 보면 안 됨.',
@@ -72,6 +84,7 @@ export const projects: Project[] = [
         actions: [
           '망: 인터넷·DB·Redis와 끊긴 internal 네트워크에 두고, MCP 서버만 토큰 인증으로 호출',
           '권한: 비루트(uid 10001) · 읽기 전용 루트 · cap_drop ALL · no-new-privileges, 세션 폴더만 마운트하고 SANDBOX_ROOT 밖 경로는 거절',
+          '비밀: 샌드박스에는 모델 · DB 키를 두지 않음. 환경변수는 샌드박스 자체 토큰과 한도 값뿐, 마운트는 엑셀 세션 폴더 하나',
           '실행 간 격리: 실행마다 PR_SET_DUMPABLE=0 으로 다른 실행의 /proc 정보를 읽지 못하게 함 (대조군으로 노출이 실제로 잡히는지까지 검증)',
           '자원: 실행별 RLIMIT_AS 상한, oom_score_adj=1000 으로 커널이 서버 대신 가장 큰 실행만 죽이게 함, tini + 프로세스 그룹 SIGKILL 로 좀비·손자 프로세스 정리',
           '혼잡: 동시 실행 슬롯을 두고, 일정 시간 안에 자리가 없으면 503으로 바로 안내 (무한 대기 방지)',
