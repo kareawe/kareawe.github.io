@@ -15,7 +15,7 @@ const projects = [
   },
   {
     title: 'SK AX 제안서 AI 플랫폼 — 보안 · 배포 · 운영',
-    subtitle: '망분리 온프레미스 · MCP 서버 20여 개',
+    subtitle: '망분리 온프레미스 · SK AX AI 사업 수행',
     role: '기능 개발 · 보안 점검 · 배포 · 운영',
     problem:
       '전사 배포 전에 KISA 기준 보안 검증이 필요했고, NAS를 마운트하는 백업 구조는 네트워크 장애가 곧 서버 장애가 되는 위험이 있었습니다.',
@@ -228,8 +228,7 @@ function PortfolioPdf() {
         <section className="closing-section">
           <h2>제가 만들고 싶은 가치</h2>
           <p>
-            Agent에게 일을 맡기려면 먼저 안심하고 맡길 수 있는 환경이 있어야
-            합니다. 금융 수준의 보안 기준을 지키면서도 Agent가 실제로 쓸모 있게
+            금융 수준의 보안 기준을 지키면서도 Agent가 실제로 쓸모 있게
             일하도록, 격리 · 정책 · 관측 · 평가를 갖춘 실행 환경을 만드는 데
             집중하겠습니다.
           </p>

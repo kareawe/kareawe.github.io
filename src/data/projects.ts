@@ -44,7 +44,7 @@ export const projects: Project[] = [
   {
     id: 'excel-agent',
     title: 'Agent 하네스와 격리 샌드박스',
-    subtitle: '사내 AI 플랫폼 · 엑셀 에이전트',
+    subtitle: '사내 AI 플랫폼 · 엑셀 에이전트 (SK AX AI 사업 수행)',
     badge: '현업 · 개발 서버 · 일본 PoC 배포',
     featured: true,
     role: '설계 · 구현 · 배포 · 운영',
@@ -54,7 +54,7 @@ export const projects: Project[] = [
       'Agent 하네스 직접 설계 (루프 · 가드 · 결과 점검)',
       'LLM 코드 실행을 망·권한·자원 단위로 격리',
       '사내 약 30명 · 500여 건 처리',
-      'A/B 실측 입력 토큰 52% 절감',
+      '같은 요청 1건 A/B 실측 입력 토큰 52% 절감',
       '운영 장애 원인 3가지 규명 · 수정',
     ],
     ai: 'MCP 도구로 노출된 Agent 루프(도구 호출 → 샌드박스 코드 실행 → 결과 점검 → 수정) · 다국어(ko/ja/en) · 사내 챗봇과 일본 고객사 PoC에 배포',
@@ -85,7 +85,7 @@ export const projects: Project[] = [
           '여러 사용자가 컨테이너 하나를 같이 쓰는 구조라, 같은 계정의 실행끼리 /proc/<pid>/cwd 로 남의 세션 폴더를 알아낼 수 있었고, 큰 할당 하나가 컨테이너 OOM으로 다른 사람 실행까지 같이 죽일 수 있었음.',
         actions: [
           '망: 인터넷·DB·Redis와 끊긴 internal 네트워크에 두고, MCP 서버만 토큰 인증으로 호출',
-          '권한: 비루트(uid 10001) · 읽기 전용 루트 · cap_drop ALL · no-new-privileges, 세션 폴더만 마운트하고 SANDBOX_ROOT 밖 경로는 거절',
+          '권한: 비루트 · 읽기 전용 루트 · cap_drop ALL · no-new-privileges, 세션 폴더만 마운트하고 SANDBOX_ROOT 밖 경로는 거절',
           '비밀: 샌드박스에는 모델 · DB 키를 두지 않음. 환경변수는 샌드박스 자체 토큰과 한도 값뿐, 마운트는 엑셀 세션 폴더 하나',
           '실행 간 격리: 실행마다 PR_SET_DUMPABLE=0 으로 다른 실행의 /proc 정보를 읽지 못하게 함 (대조군으로 노출이 실제로 잡히는지까지 검증)',
           '자원: 실행별 RLIMIT_AS 상한, oom_score_adj=1000 으로 커널이 서버 대신 가장 큰 실행만 죽이게 함, tini + 프로세스 그룹 SIGKILL 로 좀비·손자 프로세스 정리',
@@ -117,7 +117,7 @@ export const projects: Project[] = [
           '답변마다 이번 답변 전체의 토큰 합계를 표시해 쓰는 팀이 비용을 직접 보게 함',
           '도구 호출 수 · 토큰 · 시간 · 고치기 횟수 한도를 코드 상수에서 어드민 런타임 설정으로 옮김',
         ],
-        result: '같은 요청 A/B 실측 입력 260,135 → 125,923 토큰(-52%), 도구 호출 수와 결과 파일은 동일',
+        result: '같은 요청 1건 A/B 실측 입력 260,135 → 125,923 토큰(-52%), 도구 호출 수와 결과 파일은 동일',
       },
       {
         title: 'trace로 찾은 반복 호출 원인 — 모델이 결과를 스스로 검수하며 다시 부름',
@@ -154,7 +154,7 @@ export const projects: Project[] = [
           '① MCP가 세션 폴더를 상대 경로로 넘겨 샌드박스 작업 폴더 기준으로 다른 곳을 가리킴 ② NAS(NFS) 상위 폴더 그룹 권한 때문에 샌드박스 계정이 지나가지 못하고 Stale file handle 반환 ③ MCP 의 umask 0027 로 올린 원본이 root 전용으로 저장돼 샌드박스가 읽지 못함',
         actions: [
           '기능 스위치로 운영 엑셀을 먼저 꺼서 영향 차단',
-          'docker exec -u 10001:20101 로 샌드박스 계정 권한을 재현해 원인을 하나씩 분리',
+          'docker exec 로 샌드박스 계정 권한을 그대로 재현해 원인을 하나씩 분리',
           '경로 절대화 · 컨테이너 보조 그룹 추가 · 입력 파일 권한 수정을 각각 PR로 반영하고 회귀 테스트 추가',
         ],
         result: '개발 서버·일본 PoC 에서 엑셀·PDF·PPT 입력 4개 시나리오 결과 생성과 PermissionError 0건 확인',
@@ -175,12 +175,12 @@ export const projects: Project[] = [
   {
     id: 'skax-proposal-ai',
     title: 'SK AX 제안서 AI 플랫폼 — 보안 · 배포 · 운영',
-    subtitle: '애커튼테크놀로지서비스 · AI 혁신 TF팀',
+    subtitle: '애커튼테크놀로지서비스 AI 혁신 TF팀 · SK AX AI 사업 수행',
     badge: '현업 · 운영 중',
     featured: true,
     role: '개발 · 보안 · 배포 · 운영',
     summary:
-      'RFP 입찰 제안서 작성을 돕는 사내 AI 플랫폼(MCP 서버 20여 개)을 망분리된 온프레미스 환경에서 운영했습니다. KISA 기준 보안 점검, 전사 배포, 백업·복구 체계, 로그인 장애 대응까지 맡았습니다.',
+      'RFP 입찰 제안서 작성을 돕는 사내 AI 플랫폼을 망분리된 온프레미스 환경에서 운영했습니다. KISA 기준 보안 점검, 전사 배포, 백업·복구 체계, 로그인 장애 대응까지 맡았습니다.',
     highlights: ['전사 시스템 운영 중', 'KISA 점검 108개 중 96개 개선', '3주간 멈춘 백업 원인 규명', '복구 테스트까지 검증한 백업 체계'],
     ai: '경쟁사 정보 · 법률 데이터 · 사내 RFP 이력을 MCP로 연결한 제안서 작성 AI',
     period: '2026.07 – 진행 중',
@@ -206,7 +206,7 @@ export const projects: Project[] = [
         title: '운영 로그인 장애 — 서버 시계 1~94초 차이',
         problem: '인증 코드 변경 배포 뒤 개발·운영 서버에서 로그인이 간헐적으로, 또는 무한 반복으로 실패.',
         cause:
-          '서버 시계가 IdP(Okta)보다 늦어 id_token 의 발급 시각(iat)이 "미래"로 판정됨. 새 인증 코드가 시계 차이 허용(leeway) 없이 검증하고 있었음. 운영에서는 수동 env 편집 한 건이 겹쳐 있었음.',
+          '서버 시계가 IdP보다 늦어 id_token 의 발급 시각(iat)이 "미래"로 판정됨. 새 인증 코드가 시계 차이 허용(leeway) 없이 검증하고 있었음. 운영에서는 수동 env 편집 한 건이 겹쳐 있었음.',
         actions: [
           '응답 메시지 → 서버 시계(date -u) → IdP Date 헤더 순으로 비교해 원인 분리',
           '변경 시각을 접속 기록 · 파일 백업 시각과 맞춰 운영 env 편집 지점을 특정하고 복구',
@@ -230,9 +230,9 @@ export const projects: Project[] = [
       {
         title: '백업 · 복구 체계 구축',
         problem:
-          '서버 5대가 NAS를 NFS로 마운트해 백업하는 구조라, 네트워크·NAS 장애가 곧 서버 장애가 되고 NAS가 모든 서버에 닿을 수 있었음.',
+          '서버 5대가 NAS를 NFS로 직접 마운트해 백업하는 구조라, NAS · 네트워크 장애가 곧 서버 장애로 번질 수 있었고 OS 백업은 없었음.',
         actions: [
-          '서버마다 rsnapshot 으로 로컬 세대를 만들고 SSH로 NAS에 밀어 넣는(push-only) 구조로 전환, 불필요한 sudo 권한 회수',
+          '서버마다 rsnapshot 으로 로컬 세대를 만들고 SSH로 NAS에 밀어 넣는(push-only) 구조로 전환 — pull 방식이면 NAS가 모든 서버에 root로 접속해야 해서 push-only로 설계, 불필요한 sudo 권한 회수',
           'GUI 백업 제품(ABB)도 검토했으나 NAS 펌웨어 · 커널 드라이버 버전이 서로 맞는 조합이 없고, 인터넷 없는 망에서 활성화가 불가해 기각',
           'ReaR를 활용한 OS 시스템 백업 체계 구축',
           '구축에서 끝내지 않고 권한·소유자까지 실제 복구 테스트 수행',
@@ -277,12 +277,6 @@ export const projects: Project[] = [
           'AI가 /predict로 주기적 재예측을 돌리면 위험이 새 risk_id로 재생성되는데, 그룹은 예전 risk_id(member_risk_ids)를 그대로 들고 있어 stale 포인터가 됨. (404 = 사라진 위험, 409 = 큐를 떠난 unit) → 서버 장애가 아니라 "보낸 데이터가 현재 시점과 안 맞는다"는 신호.',
         solution:
           'AI 호출 실패를 의미 단위로 분리. 404·409는 "현재 큐에서 처리 불가능한 데이터 조건"(NotActionableException → 409 + 사유), 진짜 5xx만 AiAgentException → 502로 올림.',
-        code: `catch (HttpClientErrorException e) {
-  int s = e.getStatusCode().value();
-  if (s == 404 || s == 409)          // 데이터 상태: 처리할 위험 없음
-    throw new NotActionableException(...);
-  throw new AiAgentException(...);    // 진짜 연동 장애만 502
-}`,
         result: '502 남발 제거 → 로그·모니터링에서 장애 vs 데이터 상태 구분, 원인 추적 가능',
       },
       {
@@ -291,11 +285,6 @@ export const projects: Project[] = [
         cause: '공정 진행 속도 — 그룹을 만든 뒤 unit이 process_queue를 벗어남.',
         solution:
           'process_queue 필터로 현재 대기열에 있는 unit의 위험만 actionable로 간주. 같은 필터를 그룹 생성(입구)과 재동기화(출구) 양쪽에 동일 적용해 같은 불변 조건을 경로 전체에서 강제. actionable 위험도 성공안도 없는 phantom 그룹은 expire 처리(success 옵션이 있으면 보존).',
-        code: `// 현재 대기열(process_queue)에 있는 unit만 actionable
-var queued = processQueueRepo.findByDistrictAndStep(districtId, stepId);
-representatives = live.stream()
-  .filter(r -> queued.contains(r.getUnit().getUnitId()))
-  .toList();`,
         result: '409가 날 데이터가 파이프라인에 진입 불가 → success 재조정안 생성까지 전 흐름 검증',
       },
       {
@@ -304,7 +293,7 @@ representatives = live.stream()
         actions: [
           '그래프를 FastAPI 서버로 감싸고 /health 엔드포인트 추가',
           'Dockerfile: requirements 를 먼저 복사해 의존성 레이어를 캐싱 — 코드만 바뀌면 pip install 을 다시 하지 않음, 실행에 필요한 app/ 만 이미지에 포함',
-          'GitHub Actions: develop 푸시 → 이미지 빌드 · 레지스트리(Harbor) 푸시 → EKS rollout restart → rollout status 로 배포 완료까지 대기해 실패하면 워크플로도 실패',
+          'GitHub Actions: develop 푸시 → 이미지 빌드 · 컨테이너 레지스트리 푸시 → EKS rollout restart → rollout status 로 배포 완료까지 대기해 실패하면 워크플로도 실패',
           'k8s Deployment: /health 로 liveness · readiness 프로브, CPU · 메모리 requests/limits, 키는 Secret 으로 주입',
         ],
         result: 'develop 머지만으로 AI 서버가 EKS에 배포되고, 백엔드는 클러스터 안 Service 주소로 에이전트를 호출',
