@@ -22,6 +22,7 @@ const profile = {
 
 const skills = [
   'LLM Agent / MCP',
+  'Claude Code / FastMCP 서버 구현',
   'Python',
   'Docker / Linux',
   'PostgreSQL / SQL',
