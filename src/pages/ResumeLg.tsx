@@ -11,14 +11,13 @@ const profile = {
   nameKo: "김민재",
   nameHanja: "金玟載",
   nameEn: "Kim Minjae",
-  phone: "010-2710-1829",
   email: "kimminjae1573@naver.com",
   github: "github.com/kareawe",
   portfolio: "kareawe.github.io",
 };
 
 const summary =
-  "LLM Agent가 만든 코드를 실행하는 샌드박스를 설계 · 구현하고, 악성 코드 공격 시험으로 실행끼리 나뉘지 않는 문제를 찾아 실행마다 Landlock 규칙을 거는 방식으로 보완했습니다. 망분리 서버 5대에서 수집기 연동 · 백업 · 보안 점검을 맡았고, 이미 구성된 EKS에 AI 에이전트 서버를 배포했습니다. 설정 목록이 아니라 직접 시험한 결과로 격리와 안정성을 확인합니다.";
+  "LLM Agent가 생성한 코드를 실행하는 샌드박스를 설계하고 구현했습니다. 21개 항목 격리 시험에서 실행 간 파일·프로세스 격리가 부족한 문제를 확인했고, 실행마다 Landlock 규칙을 적용해 보완했습니다. 망분리 서버 5대의 로그 수집기 연동, 백업, 보안 점검을 맡았고, 이미 구성된 EKS에 AI 에이전트 서버를 배포했습니다.";
 
 const skills: [string, string][] = [
   [
@@ -40,38 +39,38 @@ const skills: [string, string][] = [
 const careerTasks: [string, string, string][] = [
   [
     "엑셀 Agent 개발",
-    "LLM이 파이썬 코드를 짜고 샌드박스에서 실행해 결과를 점검 · 수정하는 Agent 루프를 MCP 도구로 구현. 프로토타입부터 배포까지 담당",
+    "LLM이 파이썬 코드를 생성하고 샌드박스에서 실행한 뒤 결과를 점검하고 수정하는 Agent 루프를 MCP 도구로 구현. 프로토타입부터 배포까지 담당",
     "",
   ],
   [
     "코드 실행 샌드박스 설계 · 구현",
-    "별도 컨테이너 · internal 망 · 비루트 · 읽기 전용 루트 · capability 전부 제거, 실행별 메모리 상한과 시간 제한, 동시 실행 슬롯과 대기 상한, 프로세스 그룹 정리",
-    "포트폴리오 2쪽",
+    "별도 컨테이너, internal 망, 비루트 계정, 읽기 전용 루트, capability 전부 제거 구성. 실행별 메모리 상한과 시간 제한, 동시 실행 슬롯과 대기 상한, 프로세스 그룹 단위 정리 구현",
+    "",
   ],
   [
-    "공격 시험과 실행 단위 격리",
-    "악성 코드 21종 시험으로 실행끼리 나뉘지 않는 문제 3가지(다른 세션 파일 읽기 · 인증 토큰 읽기 · 실행 서버 종료)를 찾고, 실행마다 Landlock 규칙을 걸어 같은 시험에서 막힌 것을 확인. 실행 시작 지연 p50은 적용 전후 모두 약 117ms(로컬 · 커널 6.18 · 1회 측정)",
-    "3쪽",
+    "격리 시험과 실행 단위 격리",
+    "21개 항목 격리 시험(운영 설정 기준, 메모리만 3GB로 축소한 로컬 환경)에서 실행 간 파일·프로세스 격리가 부족한 문제 확인. 실행마다 Landlock 규칙을 적용해 같은 시험에서 모두 차단 확인. 실행 시작 지연 p50은 적용 전후 모두 약 117ms(로컬, 커널 6.18, 1회 측정)",
+    "",
   ],
   [
     "실행 장애 대응",
-    "운영 배포 후 코드 실행이 전부 실패한 장애를 경로 · NFS 그룹 권한 · umask 3개 원인으로 분리해 각각 수정하고 회귀 테스트 추가, 권한 오류 0건 확인",
-    "4쪽",
+    "운영 배포 후 코드 실행이 모두 실패한 장애를 경로, NFS 그룹 권한, umask 세 원인으로 나눠 각각 수정하고 회귀 테스트 추가. 개발 서버와 검증 환경에서 권한 오류 0건 확인",
+    "",
   ],
   [
     "LLM 호출 재시도 재설계",
-    "시간 초과를 반복 재시도해 8~10분 뒤 실패하던 구조를 접속 실패 · 429 · 5xx만 재시도하도록 바꾸고 부분 결과 전달을 추가. PDF 4개 · 엑셀 3개 작업이 576초에 정상 완료",
-    "4쪽",
+    "8~10분 뒤 실패하던 대용량 작업에서, 시간 초과가 난 요청을 반복해 보내던 SDK 자동 재시도를 끄고 접속 실패, 429, 5xx만 재시도하도록 변경",
+    "",
   ],
   [
     "수집기 연동 · 대시보드",
-    "망분리 서버 5대에 Filebeat · Metricbeat 연동, Kibana 대시보드 8개 구성 (ELK 본체는 기존 구성)",
-    "5쪽",
+    "망분리 서버 5대에 Filebeat, Metricbeat 연동, Kibana 대시보드 8개 구성 (ELK 본체는 기존 구성)",
+    "",
   ],
   [
     "보안 점검 · 백업",
-    "KISA 기준 108개 중 96개 개선 · 12개 소명, 백업 재설계(rsnapshot · pg_dump · ReaR)와 파일 · OS 전체 복구 검증",
-    "6쪽",
+    "KISA 기준 108개 항목 중 96개 개선, 12개 소명. 백업 재설계(rsnapshot, pg_dump, ReaR)와 파일 복원, OS 전체 복구 검증",
+    "",
   ],
 ];
 
@@ -80,7 +79,7 @@ const projects = [
     period: "2026.04 – 2026.06",
     title: "반도체 공정 지연 위험 재조정 시스템",
     role: "SKALA 3기 · SK AX 기업 연계 · 기여도 80%",
-    sub: "AI 에이전트를 FastAPI 서버로 만들고, GitHub Actions → 이미 구성된 EKS 클러스터 배포 파이프라인(프로브 · requests/limits · Secret) 구성. 외부 재조정 Agent 연동에서 404 · 409와 5xx를 나눠 장애와 데이터 상태를 구분 (포트폴리오 5–6쪽)",
+    sub: "AI 에이전트를 FastAPI 서버로 전환하고, 이미 구성된 EKS 클러스터에 GitHub Actions 배포 파이프라인(프로브, requests/limits, Secret) 구성. 외부 재조정 Agent 연동에서 404·409와 5xx를 나눠 장애와 데이터 상태를 구분",
   },
   {
     period: "2025.07 – 2025.08",
@@ -91,7 +90,7 @@ const projects = [
   {
     period: "2025.03 – 2025.06",
     title: "HomeProtector (전세사기 위험 예측)",
-    sub: "XGBoost · SHAP 위험 예측 + Gemini LLM 근거 생성, OCR 문서 분석 파이프라인 구현",
+    sub: "XGBoost, SHAP 위험 예측과 Gemini LLM 근거 생성, OCR 문서 분석 파이프라인 구현",
   },
 ];
 
@@ -160,8 +159,6 @@ export default function ResumeLg() {
             </p>
           </div>
           <div className="rs-contact">
-            <b>연락처</b>
-            <span>{profile.phone}</span>
             <b>이메일</b>
             <span>{profile.email}</span>
             <b>GitHub</b>
@@ -196,7 +193,9 @@ export default function ResumeLg() {
               <ul>
                 {careerTasks.map(([t, d, ref]) => (
                   <li key={t}>
-                    <b>{t}</b> — {d}
+                    <b>{t}</b>
+                    <br />
+                    {d}
                     {ref && <em> · {ref}</em>}
                   </li>
                 ))}
