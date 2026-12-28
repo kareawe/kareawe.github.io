@@ -373,64 +373,6 @@ export default function PortfolioLg() {
 
         <section className="lg-sec">
           <div className="lg-sec-title">
-            <span>FIT</span>
-            <h2>공고와 맞닿은 경험</h2>
-          </div>
-          <table className="lg-map">
-            <thead>
-              <tr>
-                <th>공고 항목</th>
-                <th>구분</th>
-                <th>제 경험</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Container 기반 실행 환경 개발 · 운영</td>
-                <td className="lg-tag">자격</td>
-                <td>
-                  LLM 코드 실행용 샌드박스 컨테이너 설계 · 운영 — 내부망 ·
-                  비루트 · 읽기 전용 · 자원 한도, 실행 서버 API
-                </td>
-              </tr>
-              <tr>
-                <td>Kubernetes 운영 · 개발</td>
-                <td className="lg-tag">자격</td>
-                <td>
-                  이미 구성된 EKS 클러스터에 AI 에이전트 서버 배포 파이프라인
-                  구성 · 운영 (프로브 · 리소스 · Secret)
-                </td>
-              </tr>
-              <tr>
-                <td>실행 안정성 · 모니터링 · 로깅 · 메트릭</td>
-                <td className="lg-tag">업무</td>
-                <td>
-                  실행 시간 제한 · 동시 실행 슬롯 · 하위 프로세스 정리, 서버 5대
-                  Filebeat · Metricbeat 연동과 Kibana 대시보드
-                </td>
-              </tr>
-              <tr>
-                <td>가상화 격리 기술 이해 (gVisor · microVM 등)</td>
-                <td className="lg-tag">우대</td>
-                <td>
-                  컨테이너 격리의 한계를 시험으로 확인하고, 커널을 공유하지 않는
-                  방식을 다음 검토 방향으로 정리
-                </td>
-              </tr>
-              <tr>
-                <td>AI Agent 이해</td>
-                <td className="lg-tag">우대</td>
-                <td>
-                  엑셀 Agent의 실행 루프(코드 생성 → 샌드박스 실행 → 결과 점검 →
-                  수정)와 샌드박스를 함께 설계
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section className="lg-sec">
-          <div className="lg-sec-title">
             <span>CONTENTS</span>
             <h2>목차</h2>
           </div>
@@ -987,17 +929,6 @@ export default function PortfolioLg() {
               <p>Python, MCP, FastAPI, Spring Boot, PostgreSQL, Redis</p>
             </div>
           </div>
-        </section>
-
-        <section className="lg-closing">
-          <h3>EXAONE Lab에서 하고 싶은 일</h3>
-          <p>
-            Agent가 만든 코드를 수많은 샌드박스에서 동시에 돌리는 환경에서는, 한
-            실행이 다른 실행에 주는 영향을 줄이는 일이 곧 안정성입니다. 작은
-            샌드박스에서 직접 공격해 보고 실행 단위로 가둔 경험을 바탕으로, 실행
-            단위 자원 격리와 더 강한 격리 방식을 시험 결과로 비교하며 배우고
-            싶습니다.
-          </p>
         </section>
 
         <Foot n={5} />
