@@ -9,6 +9,7 @@ import Portfolio from './pages/PortfolioPdf'
 import Resume from './pages/Resume'
 import PortfolioExport from './pages/PortfolioExport'
 import PortfolioLg from './pages/PortfolioLg'
+import ResumeLg from './pages/ResumeLg'
 
 function App() {
   const location = useLocation()
@@ -56,6 +57,7 @@ function App() {
           <Route path="/resume" element={<Resume />} />
           <Route path="/portfolio-export" element={<PortfolioExport />} />
           <Route path="/portfolio-lg" element={<PortfolioLg />} />
+          <Route path="/resume-lg" element={<ResumeLg />} />
         </Routes>
       </main>
     </>
