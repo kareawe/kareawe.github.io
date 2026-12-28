@@ -1,0 +1,495 @@
+/* LG AI연구원 지원용 PDF 포트폴리오 — 다른 페이지 스타일과 섞이지 않게 lg- 접두사만 쓴다 */
+.lg-pf {
+  min-height: 100vh;
+  background: #1f2937;
+  padding: 32px 0;
+  color: #111827;
+  font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.lg-page {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 28px;
+  padding: 15mm 16mm 13mm;
+  background: #ffffff;
+  box-sizing: border-box;
+  border-radius: 14px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
+  break-after: page;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.lg-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #9ca3af;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* ── 표지 ── */
+.lg-eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #a50034;
+}
+
+.lg-hero {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.lg-hero h1 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+}
+
+.lg-hero h1 em {
+  font-style: normal;
+  color: #a50034;
+}
+
+.lg-hero-desc {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #4b5563;
+}
+
+.lg-hero-card {
+  border-radius: 16px;
+  padding: 20px;
+  background: #111827;
+  color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.lg-hero-card small {
+  display: block;
+  font-size: 10.5px;
+  color: #fca5c0;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.lg-hero-card strong {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+
+.lg-hero-card p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #d1d5db;
+}
+
+.lg-contact {
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.7;
+}
+
+/* ── 공통 섹션 ── */
+.lg-sec {
+  margin-top: 18px;
+}
+
+.lg-sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.lg-sec-title span {
+  font-size: 12px;
+  font-weight: 800;
+  color: #a50034;
+  letter-spacing: 0.06em;
+}
+
+.lg-sec-title h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.lg-sec-title p {
+  margin: 0 0 0 auto;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.lg-lead {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #374151;
+}
+
+.lg-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #ffffff;
+}
+
+.lg-box.soft {
+  background: #f9fafb;
+}
+
+.lg-box.accent {
+  border-color: #f3c3d3;
+  background: #fff7fa;
+}
+
+.lg-box h3 {
+  margin: 0 0 7px;
+  font-size: 13.5px;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.lg-box h3 small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #a50034;
+  margin-left: 6px;
+}
+
+.lg-box p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.68;
+  color: #4b5563;
+}
+
+.lg-box ul {
+  margin: 0;
+  padding-left: 15px;
+}
+
+.lg-box li {
+  font-size: 11.5px;
+  line-height: 1.62;
+  color: #374151;
+  margin-bottom: 3px;
+}
+
+.lg-box li:last-child {
+  margin-bottom: 0;
+}
+
+.lg-box li b,
+.lg-box p b {
+  color: #111827;
+}
+
+.lg-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lg-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* 직무 연결표 */
+.lg-map {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.3px;
+}
+
+.lg-map th,
+.lg-map td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 7px 8px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.lg-map td {
+  background: transparent;
+}
+
+.lg-map th {
+  background: #f9fafb;
+  color: #6b7280;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+.lg-map td:first-child {
+  width: 30%;
+  color: #111827;
+  font-weight: 700;
+}
+
+.lg-map td.lg-tag {
+  width: 13%;
+  color: #a50034;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 프로젝트 머리 */
+.lg-proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #111827;
+}
+
+.lg-proj-head .idx {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #a50034;
+}
+
+.lg-proj-head h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.lg-proj-head .sub {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.lg-proj-head .role {
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #fdf2f6;
+  color: #a50034;
+  padding: 6px 11px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lg-proj-head.small h2 {
+  font-size: 17px;
+}
+
+/* 단계 흐름 */
+.lg-flow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.lg-flow div {
+  border-radius: 9px;
+  background: #f3f4f6;
+  padding: 7px 7px;
+  font-size: 10.3px;
+  line-height: 1.4;
+  color: #374151;
+  text-align: center;
+}
+
+.lg-flow div b {
+  display: block;
+  font-size: 10px;
+  color: #a50034;
+  margin-bottom: 2px;
+}
+
+.lg-flow div.on {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.lg-flow div.on b {
+  color: #fca5c0;
+}
+
+/* 구조도 */
+.lg-figure {
+  margin: 12px 0 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 8px 8px 4px;
+}
+
+.lg-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lg-figure figcaption {
+  font-size: 10px;
+  color: #6b7280;
+  padding: 2px 4px 4px;
+}
+
+/* 비교표 */
+.lg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.lg-table th,
+.lg-table td {
+  border: 1px solid #e5e7eb;
+  padding: 5.5px 7px;
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+.lg-table th {
+  background: #111827;
+  color: #f9fafb;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+.lg-table td.bad {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.lg-table td.good {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.lg-table td.same {
+  color: #4b5563;
+}
+
+.lg-table tr.grp td {
+  background: #f9fafb;
+  font-size: 10.3px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.lg-metric {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lg-metric strong {
+  font-size: 26px;
+  color: #a50034;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.lg-metric p {
+  margin: 0;
+}
+
+.lg-note {
+  font-size: 10px;
+  color: #6b7280;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.lg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.lg-pills span {
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  padding: 4px 9px;
+  font-size: 10.3px;
+  font-weight: 600;
+}
+
+.lg-closing {
+  margin-top: 14px;
+  border-radius: 14px;
+  background: #111827;
+  color: #f9fafb;
+  padding: 16px 18px;
+}
+
+.lg-closing h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.lg-closing p {
+  margin: 0;
+  font-size: 11.8px;
+  line-height: 1.75;
+  color: #d1d5db;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .lg-pf {
+    background: white;
+    padding: 0;
+  }
+
+  .lg-page {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .lg-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
