@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>김민재 포트폴리오</title>
+<style>
+  @page { size: A4; margin: 16mm 17mm 15mm; @bottom-center { content: counter(page); font-family: "Noto Sans KR", sans-serif; font-size: 8pt; color: #999; } }
+  :root { --ink: #1d2430; --ink2: #555f6d; --ink3: #8a929e; --line: #dde1e6; --soft: #f3f5f7; --acc: #1f5f7a; --acc-soft: #e8f1f5; --acc-mid: #a9c7d6; --warn: #9a5b00; --warn-soft: #fbf3e6; --bad: #a33a2b; --bad-soft: #fbeeec; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.62; }
+
+  header { padding-bottom: 3mm; margin-bottom: 4mm; border-bottom: 2px solid var(--acc); }
+  header h1 { font-size: 22pt; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+  header p { font-size: 8.8pt; color: var(--ink2); margin-top: 0.8mm; }
+
+  .intro { background: var(--soft); border-radius: 6px; padding: 3.4mm 4.4mm; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; margin: 3.4mm 0 1mm; }
+  .stat { border: 1px solid var(--line); border-radius: 6px; padding: 2.8mm 3.2mm; }
+  .stat b { display: block; font-size: 16pt; font-weight: 800; color: var(--acc); line-height: 1.2; white-space: nowrap; }
+  .stat span { display: block; font-size: 8pt; color: var(--ink2); margin-top: 1mm; line-height: 1.45; }
+
+  h2 { font-size: 11.5pt; font-weight: 800; color: var(--acc); margin: 6mm 0 2mm; }
+  h2.proj { font-size: 13pt; margin-top: 8mm; line-height: 1.35; }
+  .meta { font-size: 8.3pt; color: var(--ink3); border-bottom: 1px solid var(--line); padding-bottom: 1.6mm; margin: 0.6mm 0 3mm; }
+  h3 { font-size: 10.2pt; font-weight: 800; color: var(--ink); margin: 4.6mm 0 1.6mm; }
+  h2, h3, .meta { break-after: avoid; }
+  .avoid { break-inside: avoid; }
+  .pb { break-before: page; }
+
+  p + p { margin-top: 1.6mm; }
+  .sub { font-size: 8.3pt; color: var(--ink3); }
+
+  table { width: 100%; border-collapse: collapse; }
+  table.skill td { padding: 0.5mm 0; vertical-align: top; font-size: 9.1pt; }
+  table.skill td:first-child { width: 32mm; font-weight: 700; color: var(--acc); }
+
+  table.grid { font-size: 8.7pt; margin: 1.4mm 0 1.6mm; }
+  table.grid th { text-align: left; font-weight: 700; background: var(--acc); color: #fff; padding: 1.4mm 2.4mm; }
+  table.grid td { border-bottom: 1px solid var(--line); padding: 1.6mm 2.4mm; vertical-align: top; line-height: 1.5; }
+  table.grid tr:nth-child(even) td { background: #fafbfc; }
+  table.grid tr.hl td { background: var(--acc-soft); font-weight: 700; }
+  table.grid td.t { font-weight: 700; }
+
+  /* 카드 */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; margin: 1.6mm 0 1mm; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 2.6mm 3.2mm; font-size: 8.7pt; line-height: 1.55; break-inside: avoid; }
+  .card b { display: block; color: var(--acc); font-size: 9.2pt; margin-bottom: 0.8mm; }
+  .card.wide { grid-column: 1 / span 2; }
+
+  /* 구성도 */
+  .fig { margin: 3mm 0 3mm; display: grid; grid-template-columns: 11mm 40mm 6mm 45mm 1fr 50mm; row-gap: 2.2mm; align-items: center; font-size: 8.8pt; }
+  .fig .k { font-weight: 800; color: var(--acc); }
+  .b { border: 1px solid #b9c6cf; border-radius: 5px; text-align: center; padding: 1.8mm 1mm; background: #fff; }
+  .b.g { background: var(--acc-soft); border-color: var(--acc-mid); font-weight: 700; color: var(--acc); }
+  .ar { text-align: center; color: var(--ink3); }
+  .line { border-top: 1.4px solid var(--acc); position: relative; margin: 0 1.5mm; }
+  .line::after { content: ""; position: absolute; right: -1px; top: -3.4px; border-left: 6px solid var(--acc); border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+  .nas { background: var(--acc); color: #fff; border-radius: 6px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2mm; }
+  .fig .nas { grid-column: 6; grid-row: 1 / span 3; }
+  .nas b { font-size: 10pt; }
+  .nas span { font-size: 7.8pt; opacity: 0.85; }
+  .cap { font-size: 7.6pt; color: var(--ink3); text-align: center; }
+
+  /* 시간표 */
+  .tl { margin: 2mm 0 1mm; font-size: 8pt; }
+  .tl-row { display: grid; grid-template-columns: 20mm 1fr; align-items: center; height: 7mm; }
+  .tl-row .lab { color: var(--ink2); font-weight: 700; }
+  .tl-track { position: relative; height: 4.2mm; background: var(--soft); border-radius: 3px; }
+  .tl-dump { position: absolute; top: 0; height: 100%; width: 9.7%; background: var(--acc); border-radius: 3px; }
+  .tl-snap { position: absolute; top: -0.6mm; width: 1.4mm; height: 5.4mm; margin-left: -0.7mm; background: var(--warn); border-radius: 1mm; }
+  .tl-axis { display: grid; grid-template-columns: 20mm 1fr; }
+  .tl-axis .ticks { position: relative; height: 4mm; color: var(--ink3); font-size: 7.4pt; }
+  .tl-axis .ticks span { position: absolute; transform: translateX(-50%); top: 0.6mm; }
+  .legend { display: flex; gap: 5mm; font-size: 7.8pt; color: var(--ink2); margin-top: 0.6mm; padding-left: 20mm; }
+  .legend i { display: inline-block; width: 3mm; height: 2.4mm; border-radius: 1mm; margin-right: 1.2mm; vertical-align: middle; }
+
+  /* 보관 */
+  .keep { display: flex; gap: 2.4mm; margin: 2mm 0 1mm; }
+  .keep div { flex: 1; text-align: center; border-radius: 5px; padding: 2mm 1mm; background: var(--acc-soft); }
+  .keep b { display: block; font-size: 13pt; color: var(--acc); line-height: 1.2; }
+  .keep span { font-size: 7.8pt; color: var(--ink2); }
+  .keep div.alt { background: var(--soft); }
+  .keep div.alt b { color: var(--ink); }
+
+  /* 막대 */
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; margin: 2.4mm 0 1mm; }
+  .chart h4 { font-size: 8.3pt; font-weight: 700; color: var(--ink2); margin-bottom: 1.2mm; }
+  .bar-row { display: grid; grid-template-columns: 17mm 1fr; align-items: center; height: 6mm; }
+  .bar-row .m { font-size: 8.2pt; color: var(--ink2); }
+  .bar-row .m.hl { color: var(--acc); font-weight: 800; }
+  .bar-track { position: relative; height: 3.4mm; }
+  .bar { position: absolute; left: 0; top: 0; height: 100%; background: #c5cdd5; border-radius: 0 4px 4px 0; }
+  .bar.hl { background: var(--acc); }
+  .bar.bad { background: var(--bad); }
+  .bar-val { position: absolute; top: -0.7mm; font-size: 8pt; white-space: nowrap; padding-left: 1.5mm; }
+  .bar-val.hl { font-weight: 800; color: var(--acc); }
+  .bar-val.bad { font-weight: 800; color: var(--bad); }
+
+  /* 흐름 */
+  .steps { display: flex; align-items: stretch; margin: 2.4mm 0 2.4mm; }
+  .step { flex: 1; background: var(--soft); border-radius: 5px; padding: 2mm 2.4mm; font-size: 8.1pt; line-height: 1.42; }
+  .step b { display: block; font-size: 8.4pt; color: var(--ink); }
+  .step.warn { background: var(--warn-soft); }
+  .step.warn b { color: var(--warn); }
+  .step.bad { background: var(--bad-soft); }
+  .step.bad b { color: var(--bad); }
+  .step.ok { background: var(--acc-soft); }
+  .step.ok b { color: var(--acc); }
+  .step.done { background: #fff; border: 1px dashed #c5cdd5; color: var(--ink3); }
+  .step.done b { color: var(--ink3); }
+  .arrow { width: 5mm; display: flex; align-items: center; justify-content: center; color: var(--ink3); }
+
+  /* 모니터링 구성 */
+  .mon { display: grid; grid-template-columns: 44mm 1fr 50mm 1fr 40mm; row-gap: 2.6mm; align-items: center; margin: 2.6mm 0 2.6mm; font-size: 8.5pt; }
+  .mon .b small { display: block; font-size: 7.6pt; color: var(--ink3); font-weight: 400; }
+  .mon .via { text-align: center; font-size: 7.8pt; line-height: 1.4; color: var(--ink2); background: var(--warn-soft); border-radius: 5px; padding: 1.6mm 1mm; }
+  .mon .via.ok { background: var(--acc-soft); }
+  .mon .nas { grid-column: 5; grid-row: 1 / span 2; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; margin: 1.6mm 0 1mm; }
+  .chips span { font-size: 8pt; border: 1px solid var(--acc-mid); color: var(--acc); background: var(--acc-soft); border-radius: 4px; padding: 0.6mm 2.4mm; font-weight: 700; }
+  .chips em { font-style: normal; font-size: 8pt; color: var(--ink3); align-self: center; }
+
+  /* 트러블슈팅 */
+  .ts { border: 1px solid var(--line); border-radius: 7px; margin: 0 0 3.4mm; break-inside: avoid; overflow: hidden; }
+  .ts-head { display: flex; align-items: center; gap: 2.6mm; background: var(--soft); padding: 2.2mm 3.4mm; }
+  .ts-head .n { flex: none; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .ts-head b { font-size: 10.2pt; }
+  .ts-head .where { margin-left: auto; font-size: 7.8pt; color: var(--ink3); white-space: nowrap; }
+  .ts-body { padding: 2.4mm 3.4mm 2.6mm; }
+  .ts-row { display: grid; grid-template-columns: 14mm 1fr; gap: 2mm; font-size: 8.8pt; line-height: 1.55; }
+  .ts-row + .ts-row { margin-top: 1.4mm; }
+  .ts-row .k { font-weight: 800; font-size: 8.3pt; padding-top: 0.2mm; }
+  .k.sym { color: var(--bad); }
+  .k.cause { color: var(--warn); }
+  .k.chk { color: var(--ink2); }
+  .k.fix { color: var(--acc); }
+  .k.after { color: var(--ink2); }
+  .ts-body .steps, .ts-body .bars { margin: 1.4mm 0 1.8mm 16mm; }
+  .ts-body .bars .bar-row { grid-template-columns: 20mm 1fr; height: 5.4mm; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>김민재</h1>
+  <p>kimminjae1573@naver.com &nbsp;|&nbsp; github.com/kareawe</p>
+</header>
+
+<h2 style="margin-top:0">소개</h2>
+<div class="intro">SK AX에서 사내 AI 서비스가 올라가 있는 Ubuntu 서버 6대와 PostgreSQL을 운영하고 있습니다(경력 1년 미만). 서버마다 제각각이던 백업을 DB, 파일, OS 세 단계로 다시 구성했고, 운영과 같은 조건으로 복원해서 실제로 복구가 되는지 확인했습니다. 모니터링 구성과 배포 장애 대응도 함께 맡고 있습니다.</div>
+
+<div class="stats">
+  <div class="stat"><b>24GB</b><span>PostgreSQL 18 덤프<br>4시간마다 백업</span></div>
+  <div class="stat"><b>79 → 11.7분</b><span>덤프 시간 측정<br>(gzip → zstd)</span></div>
+  <div class="stat"><b>전체 복원</b><span>격리 환경에서<br>스키마 · 행 수 · 권한 비교</span></div>
+  <div class="stat"><b>5대</b><span>DB, 파일, OS 백업을<br>같은 구조로 적용</span></div>
+</div>
+
+<h2>기술</h2>
+<table class="skill">
+  <tr><td>Database</td><td>PostgreSQL 18, pgvector, pg_dump / pg_restore</td></tr>
+  <tr><td>Language</td><td>Bash, awk, Python</td></tr>
+  <tr><td>OS / Network</td><td>Ubuntu 24.04, systemd, cron, iptables, ipset, SSH, TLS, NTP</td></tr>
+  <tr><td>Backup</td><td>rsnapshot, rsync, ReaR, Synology NAS</td></tr>
+  <tr><td>Monitoring</td><td>Elasticsearch, Kibana, Filebeat, Metricbeat, sysstat</td></tr>
+  <tr><td>Container / CI</td><td>Docker, Docker Compose, GitHub Actions</td></tr>
+</table>
+
+<!-- ───────────── 1. PostgreSQL 백업 및 복구 ───────────── -->
+<h2 class="proj">1. PostgreSQL 백업 및 복구</h2>
+<div class="meta">2026.08 ~ 2026.12 &nbsp;|&nbsp; PostgreSQL 18 (Docker), Ubuntu 24.04, Synology NAS &nbsp;|&nbsp; 설계, 구축, 복구 테스트</div>
+<p>서버마다 백업 방식이 달랐고, 일부는 NAS를 마운트해서 그 위에 백업하고 있었습니다. 이를 DB 덤프, 파일 스냅샷, OS 이미지로 나누고 서버 5대에 같은 구조로 적용했습니다.</p>
+
+<div class="fig avoid">
+  <div class="k">DB</div><div class="b">PostgreSQL</div><div class="ar">→</div><div class="b g">pg_dump (4시간)</div><div class="line"></div>
+  <div class="nas"><b>Synology NAS</b><span>SHR-1, Btrfs, 암호화 폴더</span></div>
+  <div class="k">파일</div><div class="b">/etc, /home, /var, /opt</div><div class="ar">→</div><div class="b g">rsnapshot (4시간/일/주)</div><div class="line"></div>
+  <div class="k">OS</div><div class="b">OS 전체</div><div class="ar">→</div><div class="b g">ReaR 이미지 (주 1회)</div><div class="line"></div>
+  <div></div><div class="cap">서버 5대에 동일 적용</div><div></div><div></div><div class="cap" style="grid-column:5 / span 2">rsync -H, SSH push</div>
+</div>
+
+<div>
+<h3>DB 덤프 설계</h3>
+<div class="tl avoid">
+  <div class="tl-row"><span class="lab">DB 덤프</span><div class="tl-track">
+    <div class="tl-dump" style="left:0"></div><div class="tl-dump" style="left:33.33%"></div><div class="tl-dump" style="left:66.67%"></div>
+  </div></div>
+  <div class="tl-row"><span class="lab">파일 스냅샷</span><div class="tl-track">
+    <div class="tl-snap" style="left:16.67%"></div><div class="tl-snap" style="left:50%"></div><div class="tl-snap" style="left:83.33%"></div>
+  </div></div>
+  <div class="tl-axis"><span></span><div class="ticks">
+    <span style="left:0;transform:none">0h</span><span style="left:16.67%">+2h</span><span style="left:33.33%">+4h</span><span style="left:50%">+6h</span><span style="left:66.67%">+8h</span><span style="left:83.33%">+10h</span><span style="left:100%;transform:translateX(-100%)">+12h</span>
+  </div></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>덤프 (약 70분)</span><span><i style="background:var(--warn)"></i>파일 스냅샷 (덤프와 2시간 엇갈림, 트러블슈팅 1)</span></div>
+</div>
+<div class="cards">
+  <div class="card"><b>custom 포맷, 4시간마다</b>pg_dump custom 포맷으로 4시간마다 덤프합니다. 테이블 단위로 골라서 복원하거나 -j로 병렬 복원할 수 있어서 평문 SQL 대신 이 포맷을 썼습니다.</div>
+  <div class="card"><b>임베딩 테이블은 월 1회</b>임베딩 테이블은 용량이 크고 거의 바뀌지 않아서 4시간 덤프에서 빼고 월 1회 따로 백업합니다.<br>덤프 파일은 파일 스냅샷에 함께 들어가기 때문에 따로 보관 스크립트를 두지 않아도 약 4주치가 남습니다.</div>
+</div>
+</div>
+
+<div class="avoid">
+<h3>덤프 시간 줄이기 (압축 방식 비교)</h3>
+<p>덤프가 79분씩 걸려서 압축 방식별로 운영과 같은 옵션으로 측정했습니다. DB와 디스크는 여유가 있었고 gzip이 CPU 한 코어를 다 쓰고 있었습니다.</p>
+<div class="charts">
+  <div class="chart">
+    <h4>덤프 시간 (분)</h4>
+    <div class="bar-row"><span class="m">gzip (기존)</span><div class="bar-track"><div class="bar" style="width:76%"></div><span class="bar-val" style="left:76%">79</span></div></div>
+    <div class="bar-row"><span class="m">없음</span><div class="bar-track"><div class="bar" style="width:3.8%"></div><span class="bar-val" style="left:3.8%">4</span></div></div>
+    <div class="bar-row"><span class="m">lz4</span><div class="bar-track"><div class="bar" style="width:5.5%"></div><span class="bar-val" style="left:5.5%">5.7</span></div></div>
+    <div class="bar-row"><span class="m hl">zstd</span><div class="bar-track"><div class="bar hl" style="width:11.3%"></div><span class="bar-val hl" style="left:11.3%">11.7</span></div></div>
+  </div>
+  <div class="chart">
+    <h4>크기 (GB)</h4>
+    <div class="bar-row"><span class="m">gzip (기존)</span><div class="bar-track"><div class="bar" style="width:26.1%"></div><span class="bar-val" style="left:26.1%">27.2</span></div></div>
+    <div class="bar-row"><span class="m">없음</span><div class="bar-track"><div class="bar" style="width:80%"></div><span class="bar-val" style="left:80%">83.3</span></div></div>
+    <div class="bar-row"><span class="m">lz4</span><div class="bar-track"><div class="bar" style="width:49.5%"></div><span class="bar-val" style="left:49.5%">51.6</span></div></div>
+    <div class="bar-row"><span class="m hl">zstd</span><div class="bar-track"><div class="bar hl" style="width:22.3%"></div><span class="bar-val hl" style="left:22.3%">23.2</span></div></div>
+  </div>
+</div>
+<table class="grid">
+  <tr><th style="width:24%">압축 (-Fc)</th><th style="width:17%">덤프 시간</th><th style="width:16%">크기</th><th>비고</th></tr>
+  <tr><td>gzip (기존)</td><td>79분</td><td>27.2GB</td><td>CPU 한 코어가 병목</td></tr>
+  <tr><td>없음</td><td>4분</td><td>83.3GB</td><td>용량 3배, NAS 전송 부담</td></tr>
+  <tr><td>lz4</td><td>5.7분</td><td>51.6GB</td><td>용량 약 2배</td></tr>
+  <tr class="hl"><td>zstd</td><td>11.7분</td><td>23.2GB</td><td>시간, 용량 모두 가장 나음</td></tr>
+</table>
+<p>데이터의 약 75%가 LangGraph 체크포인트 테이블 하나에 몰려 있어서 -j 병렬 덤프로는 큰 차이가 없을 것으로 봤습니다. zstd 덤프는 pg_restore 16 이상에서만 읽히기 때문에 환경에 있는 pg_restore 버전을 모두 확인했고(전부 18.x), 복원 시간은 gzip 22.5분, zstd 24.7분으로 비슷했습니다. 운영 반영은 승인을 기다리고 있습니다.</p>
+</div>
+
+<div class="avoid">
+<h3>복구 테스트</h3>
+<div class="steps">
+  <div class="step"><b>격리 컨테이너</b>네트워크를 끊은<br>임시 컨테이너</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>복원</b>globals와 덤프<br><span style="white-space:nowrap">pg_restore --create -j4</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>운영 DB와 비교</b>스키마 diff, 행 수<br>소유자, 권한</div>
+  <div class="arrow">→</div>
+  <div class="step bad"><b>FK 2개 누락</b>트러블슈팅 2</div>
+  <div class="arrow">→</div>
+  <div class="step ok"><b>전체 복원 확인</b></div>
+</div>
+<p>네트워크를 끊은 임시 컨테이너에 globals와 덤프를 pg_restore --create -j4로 복원하고, 운영 DB와 스키마 diff, 테이블별 행 수를 비교했습니다. --no-owner 없이 복원해서 소유자와 권한까지 같은지 확인했습니다.</p>
+</div>
+
+<div class="avoid">
+<h3>서버 파일, OS 백업</h3>
+<div class="keep">
+  <div><b>6개</b><span>4시간 단위</span></div>
+  <div><b>7개</b><span>하루 단위</span></div>
+  <div><b>4개</b><span>일주일 단위</span></div>
+  <div class="alt"><b>주 1회</b><span>ReaR OS 이미지</span></div>
+</div>
+<div class="cards">
+  <div class="card"><b>로컬 먼저, NAS로 통째 전송</b>각 서버에서 rsnapshot으로 먼저 로컬에 세대를 만들고, 그 디렉터리를 통째로 rsync -H로 NAS에 보냅니다. NAS를 마운트하지 않으니 NAS나 네트워크에 문제가 생겨도 로컬 백업은 남습니다. 하드링크가 유지돼 NAS 용량이 늘지 않고, 보관 정책도 서버 설정에만 두면 됩니다.</div>
+  <div class="card"><b>push 방식</b>전송은 서버가 NAS로 보내는 push 방식입니다. NAS가 가져가는 pull 방식이면 NAS가 모든 서버의 접속 권한을 갖게 되고, NAS 하나가 뚫리면 서버 전체가 위험해집니다.</div>
+  <div class="card"><b>보관 주기</b>보관 주기는 4시간 6개, 하루 7개, 일주일 4개입니다. rsnapshot은 첫 단계를 1개로 두는 구성을 허용하지 않아서, 4시간 단계가 원본 동기화까지 맡도록 했습니다.</div>
+  <div class="card"><b>ReaR 복구 이미지</b>OS는 ReaR로 주 1회 부팅 가능한 복구 이미지를 만듭니다. 파일 백업만 있으면 디스크가 통째로 죽었을 때 OS 설치부터 다시 해야 하기 때문입니다. 이미지 작업은 tmpfs에서 해서 디스크 부담을 줄였습니다.</div>
+  <div class="card wide"><b>Active Backup은 쓰지 않음</b>Synology Active Backup도 설치해서 테스트했지만, 에이전트 드라이버가 최신 커널에서 빌드되지 않고 인터넷 없이는 활성화가 되지 않아 쓰지 않았습니다. rsnapshot은 백업이 일반 파일 그대로라 별도 도구 없이 꺼낼 수 있다는 점도 컸습니다.</div>
+</div>
+</div>
+
+<!-- ───────────── 2. 운영 자동화 ───────────── -->
+<div class="avoid">
+<h2 class="proj">2. 운영 자동화 (Bash, cron, systemd)</h2>
+<div class="meta">2026.08 ~ 2026.12 &nbsp;|&nbsp; Ubuntu 24.04, Bash, cron, systemd &nbsp;|&nbsp; 백업 작업, 접근 확인, 배포 전 덤프</div>
+<div class="cards">
+  <div class="card"><b>백업 작업: cron 하나, root 실행, flock</b>작업은 서버마다 cron 파일 하나에 모으고 root로 직접 실행합니다. 덕분에 일반 계정에 있던 비밀번호 없는 sudo 권한을 지울 수 있었습니다. NAS 전송이 4시간 가까이 걸릴 때가 있어서 flock으로 중복 실행을 막았습니다.</div>
+  <div class="card"><b>배포 전 DB 덤프</b>해외 PoC 배포는 배포 전에 DB를 덤프해 최근 3개를 남기고, 이미지 pull, 마이그레이션, 헬스체크 순서로 진행합니다.</div>
+  <div class="card wide"><b>접근 IP 확인 스크립트 (Bash)</b>
+    <div class="steps" style="margin:1mm 0 1.6mm">
+      <div class="step"><b>모으기</b>iptables 카운터, xt_recent, sshd 로그</div>
+      <div class="arrow">→</div>
+      <div class="step ok"><b>나눠 보여 주기</b>허용 대역 / 그 외</div>
+    </div>
+    해외 PoC 서버에 어떤 IP가 접근하는지 보는 Bash 스크립트를 만들었습니다. iptables 카운터, xt_recent, sshd 로그를 모아 허용 대역과 그 외로 나눠 보여 줍니다. 9분 동안 외부 IP 100개가 막힌 포트를 두드렸고 대부분 스캔 업체였습니다.</div>
+</div>
+</div>
+
+<!-- ───────────── 3. 모니터링 ───────────── -->
+<div class="avoid">
+<h2 class="proj">3. 모니터링 구성</h2>
+<div class="meta">2026.10 ~ 2026.12 &nbsp;|&nbsp; Ubuntu 서버 6대, Elasticsearch 8.17, 내부 CA &nbsp;|&nbsp; 구축, 운영</div>
+<div class="mon">
+  <div class="b">서버 5대<small>Filebeat, Metricbeat</small></div><div class="line"></div>
+  <div class="via ok">TLS (내부 CA로 검증)<br>비밀번호는 keystore</div><div class="line"></div>
+  <div class="nas"><b>Elasticsearch</b><span>기존 ES</span></div>
+  <div class="b">망 분리 서버 1대<small>ES에 직접 닿지 않음</small></div><div class="line"></div>
+  <div class="via">SSH 포트 포워딩<br>(systemd 서비스, 셸 차단 키)</div><div class="line"></div>
+</div>
+<div class="cards">
+  <div class="card"><b>Filebeat, Metricbeat 연결</b>기존 Elasticsearch에 서버 5대의 Filebeat, Metricbeat를 연결했습니다. TLS는 내부 CA로 검증하고 비밀번호는 설정 파일 대신 keystore에 넣었습니다.</div>
+  <div class="card"><b>망 분리 서버</b>망이 분리돼 ES에 닿지 않는 서버가 하나 있었습니다. 인증서에 주소를 추가하려면 전사 공용 CA로 다시 발급해야 해서, 대신 SSH 포트 포워딩을 systemd 서비스로 띄웠습니다. 이 용도의 키는 해당 포트 포워딩만 되고 셸은 열리지 않게 막았습니다.</div>
+  <div class="card wide"><b>커널 CVE 확인</b>커널 CVE 공지 때 서버별 커널 버전과 열린 포트를 확인해서 실제로 영향받는 포트를 추렸습니다.</div>
+</div>
+</div>
+
+<!-- ───────────── 4. Container ───────────── -->
+<div class="avoid">
+<h2 class="proj">4. Container 기반 서비스 운영 (PostgreSQL + pgvector)</h2>
+<div class="meta">2026.11 ~ 2026.12 &nbsp;|&nbsp; Docker Compose, 사설 레지스트리, GitHub Actions, 해외 PoC 서버 &nbsp;|&nbsp; 운영, 장애 대응</div>
+<p>Docker Compose 기반 서비스(PostgreSQL + pgvector, Redis, API, Nginx)를 사설 레지스트리와 GitHub Actions로 배포합니다.</p>
+<div class="chips"><span>PostgreSQL + pgvector</span><span>Redis</span><span>API</span><span>Nginx</span><em>Docker Compose</em></div>
+<div class="steps">
+  <div class="step ok"><b>배포 전 DB 덤프</b>최근 3개 보관</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>이미지 pull</b>사설 레지스트리</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>마이그레이션</b></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>헬스체크</b></div>
+</div>
+</div>
+
+<!-- ───────────── 5. 트러블슈팅 ───────────── -->
+<h2 class="proj">5. 트러블슈팅</h2>
+<div class="meta">PostgreSQL 백업·복구, Linux, 컨테이너 운영 중 직접 원인을 찾고 처리한 문제</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">1</span><b>모든 백업 세대에 잘린 덤프가 들어가 있음</b><span class="where">PostgreSQL 덤프, rsnapshot</span></div>
+  <div class="ts-body">
+    <div class="ts-row"><span class="k sym">증상</span><span>모든 세대에 잘린 덤프(정상 24GB 중 1.8GB)가 들어가 있었습니다.</span></div>
+    <div class="bars">
+      <div class="bar-row"><span class="m">정상 덤프</span><div class="bar-track"><div class="bar" style="width:80%"></div><span class="bar-val" style="left:80%">24GB</span></div></div>
+      <div class="bar-row"><span class="m" style="color:var(--bad);font-weight:800">잘린 덤프</span><div class="bar-track"><div class="bar bad" style="width:6%"></div><span class="bar-val bad" style="left:6%">1.8GB</span></div></div>
+    </div>
+    <div class="ts-row"><span class="k cause">원인</span><span>덤프에 70분 정도 걸리는데, 스냅샷이 덤프 도중에 파일을 가져갔습니다.</span></div>
+    <div class="ts-row"><span class="k chk">검토</span><span>임시 파일로 쓰고 이름을 바꾸는 방법도 있었습니다.</span></div>
+    <div class="ts-row"><span class="k fix">조치</span><span>설정 변경이 가장 적은 시간 분리로 해결했습니다. 덤프 시각을 파일 스냅샷과 2시간 엇갈리게 두었습니다.</span></div>
+    <div class="ts-row"><span class="k after">이후</span><span>덤프가 2시간을 넘기면 다시 겹치기 때문에, 이어서 덤프 시간을 줄이는 작업을 했습니다(압축 비교, gzip 79분 → zstd 11.7분 측정).</span></div>
+  </div>
+</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">2</span><b>복구 테스트에서 FK 2개가 복원되지 않음</b><span class="where">pg_restore, 격리 컨테이너</span></div>
+  <div class="ts-body">
+    <div class="ts-row"><span class="k sym">증상</span><span>운영 DB와 스키마 diff, 테이블별 행 수를 비교하는 과정에서 FK 2개가 복원되지 않는 것을 찾았습니다.</span></div>
+    <div class="ts-row"><span class="k cause">원인</span><span>임베딩 테이블을 4시간 덤프에서 빼다 보니 생긴 문제였습니다.</span></div>
+    <div class="ts-row"><span class="k fix">조치</span><span>월간 임베딩 백업을 합치는 순서를 정리했습니다.</span></div>
+    <div class="steps">
+      <div class="step"><b>4시간 덤프 복원</b></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>월간 임베딩 백업</b>합치기</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>시퀀스</b>4시간 덤프 기준<br>으로 다시 맞춤</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>FK 다시 만듦</b>고아 행 0건 확인</div>
+      <div class="arrow">→</div>
+      <div class="step ok"><b>전체 복원 확인</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">3</span><b>백업이 3주 동안 멈춰 있었음</b><span class="where">cron, PAM</span></div>
+  <div class="ts-body">
+    <div class="ts-row"><span class="k sym">증상</span><span>백업이 3주 동안 멈춰 있었습니다. 따로 알림이 없어서 모르고 지나간 경우였습니다.</span></div>
+    <div class="ts-row"><span class="k cause">원인</span><span>root 비밀번호가 만료되면서 PAM이 cron 실행을 막았습니다.</span></div>
+    <div class="ts-row"><span class="k fix">조치</span><span>만료일을 정기 점검 항목에 넣었습니다.</span></div>
+  </div>
+</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">4</span><b>백업 설정 실수 3건</b><span class="where">rsnapshot, rsync, cron</span></div>
+  <div class="ts-body" style="padding-top:1mm">
+    <table class="grid" style="margin:0">
+      <tr><th style="width:30%">증상</th><th style="width:34%">원인</th><th>조치</th></tr>
+      <tr><td>한 서버의 NAS 전송이 한 달 동안 실패</td><td>저장 경로를 바꾼 뒤 cron의 전송 경로를 같이 바꾸지 않음</td><td>경로를 맞추고 다른 서버도 같은 문제가 없는지 확인</td></tr>
+      <tr><td>이전 세대를 다시 복사 (3대)</td><td>스냅샷 저장 위치가 백업 대상 디렉터리 안에 있음</td><td>서버마다 백업 범위를 줄이거나 저장 위치를 밖으로 옮김</td></tr>
+      <tr><td>하위의 모든 tmp 디렉터리가 삭제 동기화에서 빠짐</td><td>rsync exclude를 tmp로 적음</td><td>/tmp로 고정</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">5</span><b>SSO 로그인 실패 (서버 시계 밀림)</b><span class="where">systemd-timesyncd, NTP, ACL</span></div>
+  <div class="ts-body">
+    <div class="ts-row"><span class="k sym">증상</span><span>서버 시계가 하루 0.4초씩 밀려서 SSO 로그인이 실패했습니다.</span></div>
+    <div class="ts-row"><span class="k cause">원인</span><span>보안 설정으로 /etc/systemd 권한이 700이라 timesyncd가 설정 파일을 읽지 못하고 있었습니다.</span></div>
+    <div class="ts-row"><span class="k fix">조치</span><span>권한은 그대로 두고 해당 서비스 계정에만 ACL로 읽기를 허용한 뒤, 내부 NTP 서버를 찾아 연결했습니다.</span></div>
+  </div>
+</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">6</span><b>해외 PoC 배포 간헐적 실패</b><span class="where">레지스트리, GitHub Actions, 중계 서버</span></div>
+  <div class="ts-body">
+    <div class="ts-row"><span class="k sym">증상</span><span>해외 PoC 배포가 간헐적으로 실패했습니다.</span></div>
+    <div class="ts-row"><span class="k chk">확인</span><span>서버, 레지스트리, 워크플로, 중계 서버(sar 기록, 방화벽 카운터, conntrack)를 하나씩 확인해서 지웠습니다.</span></div>
+    <div class="steps">
+      <div class="step done"><b>서버</b>확인, 제외</div>
+      <div class="arrow">→</div>
+      <div class="step done"><b>레지스트리</b>확인, 제외</div>
+      <div class="arrow">→</div>
+      <div class="step done"><b>워크플로</b>확인, 제외</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>중계 서버</b>sar, 방화벽<br>카운터, conntrack</div>
+      <div class="arrow">→</div>
+      <div class="step bad"><b>중계 구간</b>간헐적으로 멈춤</div>
+    </div>
+    <div class="ts-row"><span class="k cause">원인</span><span>전송 속도를 직접 재서 중계 구간이 간헐적으로 멈추는 것으로 범위를 좁혔습니다.</span></div>
+  </div>
+</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">7</span><b>Docker 29 업그레이드 후 레지스트리 400 오류</b><span class="where">Docker, containerd</span></div>
+  <div class="ts-body">
+    <div class="ts-row"><span class="k sym">증상</span><span>Docker 29로 올라간 뒤 레지스트리에서 400 오류가 났습니다.</span></div>
+    <div class="ts-row"><span class="k cause">원인</span><span>containerd snapshotter에서는 insecure-registries에 등록된 레지스트리에 referrers API를 HTTP로 호출해서 생긴 문제였습니다.</span></div>
+    <div class="ts-row"><span class="k fix">조치</span><span>내부 CA를 등록하고 insecure 목록을 비워서 해결했습니다.</span></div>
+  </div>
+</div>
+
+<div class="ts">
+  <div class="ts-head"><span class="n">8</span><b>그 밖에 찾아서 처리한 것</b><span class="where">nginx, 배포, iptables</span></div>
+  <div class="ts-body" style="padding-top:1mm">
+    <table class="grid" style="margin:0">
+      <tr><th style="width:36%">찾은 것</th><th>처리</th></tr>
+      <tr><td>와일드카드 인증서 교체 후 컨테이너 안 nginx 한 곳이 이전 인증서를 쓰고 있음</td><td>nginx -t로 확인하고 무중단으로 교체</td></tr>
+      <tr><td>배포가 중간에 끊기면서 설정 파일의 이미지 태그만 바뀌고 컨테이너는 이전 버전으로 돌고 있음</td><td>실제 롤백 기준 태그를 따로 확인해 둠</td></tr>
+      <tr><td>방화벽 로그가 하나도 남지 않고 있음</td><td>방화벽 로그 기준이 초당 1000회라서였다는 것을 접근 IP 확인 스크립트를 만들면서 알게 됨</td></tr>
+    </table>
+  </div>
+</div>
+
+</body>
+
+</html>
